@@ -626,13 +626,23 @@ let currentSession = null;
 let galleryImages = [];
 
 const $ = id => document.getElementById(id);
-$("toggleUploadButton").addEventListener("click",()=>{
-  $("toggleOwnerButton").addEventListener("click", () => {
+
+$("toggleUploadButton").addEventListener("click", () => {
+  const panel = $("uploadSection");
+  const isHidden = panel.classList.toggle("hidden");
+
+  $("toggleUploadButton").textContent =
+    isHidden ? "+ Upload a Memory" : "Close Upload";
+});
+
+$("toggleOwnerButton").addEventListener("click", () => {
   const panel = $("ownerLoginSection");
   const isHidden = panel.classList.toggle("hidden");
 
   $("toggleOwnerButton").textContent =
     isHidden ? "Owner Login" : "Close Login";
+});
+
 
   if (!isHidden) {
     panel.scrollIntoView({
