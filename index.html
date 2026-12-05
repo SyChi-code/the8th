@@ -74,6 +74,23 @@
       to { transform: rotate(360deg); }
     }
 
+    #musicPanel {
+      position: fixed;
+      right: 24px;
+      bottom: 166px;
+      z-index: 79;
+      width: min(340px, calc(100vw - 32px));
+      padding: 12px;
+      border: 1px solid #f1c4d5;
+      border-radius: 18px;
+      background: #fff9fb;
+      box-shadow: 0 8px 28px rgba(169,71,112,.22);
+    }
+
+    #musicPanel.hidden { display: none; }
+    #musicPanel p { margin: 0 0 8px; color: var(--deep-pink); font: 16px Georgia,serif; }
+    #musicPanel iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
+
     #musicButton {
       position: fixed;
       right: 24px;
@@ -108,7 +125,24 @@
     }
 
     @media(max-width:700px) {
-      #musicButton {
+      #musicPanel {
+      position: fixed;
+      right: 24px;
+      bottom: 166px;
+      z-index: 79;
+      width: min(340px, calc(100vw - 32px));
+      padding: 12px;
+      border: 1px solid #f1c4d5;
+      border-radius: 18px;
+      background: #fff9fb;
+      box-shadow: 0 8px 28px rgba(169,71,112,.22);
+    }
+
+    #musicPanel.hidden { display: none; }
+    #musicPanel p { margin: 0 0 8px; color: var(--deep-pink); font: 16px Georgia,serif; }
+    #musicPanel iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
+
+    #musicButton {
         right: 16px;
         bottom: 82px;
         width: 58px;
@@ -539,7 +573,12 @@
     </section>
   </main>
 
-  <button id="musicButton" type="button" aria-label="Open the music playlist" title="Open music playlist">
+  <div id="musicPanel" class="hidden" aria-label="SCM Music Player">
+    <p>A little music for you ♡</p>
+    <iframe id="youtubePlaylist" title="YouTube music playlist" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+
+  <button id="musicButton" type="button" aria-label="Open the music playlist" title="Open music playlist" aria-expanded="false">
     <span aria-hidden="true">🌸</span>
   </button>
 
@@ -548,13 +587,6 @@
     <img id="lightboxImage" alt="Enlarged memory" class="hidden">
     <video id="lightboxVideo" class="hidden" controls playsinline></video>
   </div>
-
-  <!-- SCM Music Player: your YouTube playlist -->
-  <script
-    type="text/javascript"
-    src="https://www.scmplayer.net/script.js"
-    data-config="{'volume':35,'autoplay':false,'shuffle':false,'repeat':1,'placement':'bottom','showplaylist':false,'playlist':'https://www.youtube.com/playlist?list=PLgzTt0k8mXzE6H9DDgiY7Pd8pKZteis48'}">
-  </script>
 
   <script>
     // Supabase project settings
@@ -615,26 +647,27 @@
       }
     });
 
-    // Floating peony music button: opens the SCM playlist and starts playback.
-    let scmPlaylistVisible = false;
+    // Floating peony button opens a YouTube playlist player.
+    let musicPanelOpen = false;
+    const playlistEmbedUrl = "https://www.youtube.com/embed?listType=playlist&list=PLgzTt0k8mXzE6H9DDgiY7Pd8pKZteis48&autoplay=1&playsinline=1";
 
     $("musicButton").addEventListener("click", () => {
-      if (!window.SCM) {
-        $("musicButton").title = "Music player is still loading. Please try again.";
-        return;
-      }
+      musicPanelOpen = !musicPanelOpen;
+      const panel = $("musicPanel");
+      const player = $("youtubePlaylist");
+      panel.classList.toggle("hidden", !musicPanelOpen);
 
-      scmPlaylistVisible = !scmPlaylistVisible;
-      window.SCM.showPlaylist(scmPlaylistVisible);
-
-      if (scmPlaylistVisible) {
-        window.SCM.play();
-        $("musicButton").title = "Hide playlist";
-        $("musicButton").setAttribute("aria-label", "Hide music playlist");
+      if (musicPanelOpen) {
+        if (!player.src) player.src = playlistEmbedUrl;
+        $("musicButton").title = "Close music player";
+        $("musicButton").setAttribute("aria-label", "Close music player");
       } else {
+        // Removing the source also stops playback when the player is closed.
+        player.src = "";
         $("musicButton").title = "Open music playlist";
         $("musicButton").setAttribute("aria-label", "Open the music playlist");
       }
+      $("musicButton").setAttribute("aria-expanded", String(musicPanelOpen));
     });
 
     // Public gallery
