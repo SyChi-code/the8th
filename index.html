@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Image Gallery</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      color: #222;
+    }
+    header {
+      padding: 22px;
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    h1 { margin: 0; font-size: 23px; }
+    .search {
+      padding: 12px;
+      border: 0;
+      border-radius: 25px;
+      background: #eee;
+      width: min(45%, 350px);
+    }
+    main { padding: 20px; }
+    #gallery {
+      columns: 4 180px;
+      column-gap: 15px;
+    }
+    .photo {
+      width: 100%;
+      margin-bottom: 15px;
+      border-radius: 14px;
+      cursor: pointer;
+      break-inside: avoid;
+    }
+    .photo img {
+      width: 100%;
+      display: block;
+      border-radius: 14px;
+    }
+    #viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000d;
+      z-index: 5;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    #viewer img {
+      max-width: 95%;
+      max-height: 90vh;
+      object-fit: contain;
+    }
+    #viewer button {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      font-size: 30px;
+      color: white;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+    @media(max-width: 600px) {
+      header { gap: 10px; flex-wrap: wrap; }
+      .search { width: 100%; }
+      #gallery { columns: 2 130px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Image Gallery</h1>
+    <input class="search" id="search" placeholder="Search images...">
+  </header>
+  <main>
+    <div id="gallery"></div>
+  </main>
+  <div id="viewer">
+    <button onclick="closeViewer()">×</button>
+    <img id="largeImage" alt="Enlarged gallery image">
+  </div>
+  <script>
+    const gallery = document.getElementById("gallery");
+    document.getElementById("search").addEventListener("input", e => {
+      document.querySelectorAll(".photo").forEach(photo => {
+        photo.style.display = photo.dataset.title.includes(
+          e.target.value.toLowerCase()
+        ) ? "" : "none";
+      });
+    });
+
+    function showImage(src) {
+      document.getElementById("largeImage").src = src;
+      document.getElementById("viewer").style.display = "flex";
+    }
+
+    function closeViewer() {
+      document.getElementById("viewer").style.display = "none";
+    }
+  </script>
+</body>
+</html>
