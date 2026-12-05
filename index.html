@@ -298,47 +298,6 @@
       background: var(--border);
     }
 
-    #galleryTabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      margin: 4px 0 22px;
-    }
-
-    .gallery-tab {
-      padding: 9px 17px;
-      color: var(--deep-pink);
-      background: #fff7fa;
-      border: 1px solid var(--border);
-      box-shadow: none;
-      font-size: 13px;
-    }
-
-    .gallery-tab.active {
-      color: #fff;
-      background: var(--deep-pink);
-      border-color: var(--deep-pink);
-    }
-
-    .category-editor {
-      display: flex;
-      gap: 7px;
-      align-items: center;
-      margin: 7px 0;
-    }
-
-    .category-editor select {
-      min-width: 0;
-      flex: 1;
-      padding: 8px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fff;
-      color: var(--text);
-    }
-
-    .category-editor button { padding: 8px 11px; font-size: 11px; }
-
     #gallery {
       columns: 5 190px;
       column-gap: 18px;
@@ -550,12 +509,6 @@
         <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" required>
         <input id="imageTitle" type="text" maxlength="120" placeholder="Memory title" required>
         <textarea id="imageDescription" maxlength="500" placeholder="Description (optional)"></textarea>
-        <select id="imageCategory" required aria-label="Choose a memory category">
-          <option value="" disabled selected>Choose a category</option>
-          <option value="dates">💕 Dates</option>
-          <option value="foods">🍰 Foods</option>
-          <option value="muningnings">🐾 Muningnings</option>
-        </select>
         <button id="uploadButton" type="submit">Submit Memory</button>
         <div id="uploadStatus" class="status"></div>
       </form>
@@ -574,12 +527,6 @@
 
     <section id="gallerySection">
       <h2>Gallery</h2>
-      <div id="galleryTabs" aria-label="Gallery categories">
-        <button type="button" class="gallery-tab active" data-category="all">All Memories</button>
-        <button type="button" class="gallery-tab" data-category="dates">💕 Dates</button>
-        <button type="button" class="gallery-tab" data-category="foods">🍰 Foods</button>
-        <button type="button" class="gallery-tab" data-category="muningnings">🐾 Muningnings</button>
-      </div>
       <div id="gallery"></div>
       <div id="galleryStatus" class="status">Loading images...</div>
     </section>
@@ -621,7 +568,6 @@
 
     let currentSession = null;
     let galleryImages = [];
-    let activeGalleryCategory = "all";
     // Prevent overlapping refreshes from rendering the same cards twice.
     let galleryLoadId = 0;
     let pendingLoadId = 0;
@@ -691,19 +637,6 @@
       }
     });
 
-    // Gallery category tabs
-    document.querySelectorAll(".gallery-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        activeGalleryCategory = tab.dataset.category;
-        document.querySelectorAll(".gallery-tab").forEach((button) => {
-          const active = button === tab;
-          button.classList.toggle("active", active);
-          button.setAttribute("aria-pressed", String(active));
-        });
-        renderGallery();
-      });
-    });
-
     // Public gallery
     async function loadGallery() {
       const thisLoadId = ++galleryLoadId;
@@ -713,7 +646,7 @@
 
       const { data, error } = await db
         .from("gallery_submissions")
-        .select("id,title,description,category,public_path,created_at")
+        .select("id,title,description,public_path,created_at")
         .eq("status", "approved")
         .not("public_path", "is", null)
         .order("created_at", { ascending: false });
@@ -727,30 +660,15 @@
       }
 
       galleryImages = data || [];
-      renderGallery();
-    }
-
-    function renderGallery() {
-      const gallery = $("gallery");
-      gallery.innerHTML = "";
 
       if (!galleryImages.length) {
-        showStatus("galleryStatus", "No approved memories yet. Be the first to submit one!");
-        return;
-      }
-
-      const visibleItems = activeGalleryCategory === "all"
-        ? galleryImages
-        : galleryImages.filter((item) => item.category === activeGalleryCategory);
-
-      if (!visibleItems.length) {
-        showStatus("galleryStatus", "No memories in this category yet. 💗");
+        showStatus("galleryStatus", "No approved images yet. Be the first to submit one!");
         return;
       }
 
       showStatus("galleryStatus", "");
 
-      visibleItems.forEach((item) => {
+      galleryImages.forEach((item) => {
         const { data: urlData } = db.storage
           .from("gallery-public")
           .getPublicUrl(item.public_path);
@@ -759,13 +677,16 @@
         card.className = "image-card";
 
         let media;
+
         if (isVideo(item.public_path)) {
           media = document.createElement("video");
           media.src = urlData.publicUrl;
           media.controls = true;
           media.playsInline = true;
           media.preload = "metadata";
-          media.addEventListener("click", (event) => event.stopPropagation());
+          media.addEventListener("click", (event) => {
+            event.stopPropagation();
+          });
         } else {
           media = document.createElement("img");
           media.src = urlData.publicUrl;
@@ -776,41 +697,11 @@
 
         const title = document.createElement("p");
         title.textContent = item.title;
+
         card.append(media, title);
 
+        // Only the signed-in owner can see the Delete button
         if (currentSession && currentSession.user.email?.toLowerCase() === OWNER_EMAIL) {
-          const editor = document.createElement("div");
-          editor.className = "category-editor";
-          const select = document.createElement("select");
-          select.setAttribute("aria-label", "Change memory category");
-          [
-            ["", "Choose category"],
-            ["dates", "💕 Dates"],
-            ["foods", "🍰 Foods"],
-            ["muningnings", "🐾 Muningnings"]
-          ].forEach(([value, label]) => {
-            const option = document.createElement("option");
-            option.value = value;
-            option.textContent = label;
-            select.append(option);
-          });
-          select.value = item.category || "";
-          const saveCategory = document.createElement("button");
-          saveCategory.type = "button";
-          saveCategory.textContent = "Save";
-          saveCategory.addEventListener("click", async () => {
-            if (!select.value) { showStatus("galleryStatus", "Please choose a category first."); return; }
-            saveCategory.disabled = true;
-            const { error } = await db.from("gallery_submissions")
-              .update({ category: select.value }).eq("id", item.id);
-            saveCategory.disabled = false;
-            if (error) { showStatus("galleryStatus", "Category update failed: " + error.message); return; }
-            item.category = select.value;
-            renderGallery();
-          });
-          editor.append(select, saveCategory);
-          card.append(editor);
-
           const deleteButton = document.createElement("button");
           deleteButton.textContent = "Delete Memory";
           deleteButton.className = "delete-memory-button gallery-delete-button";
@@ -818,6 +709,7 @@
             event.stopPropagation();
             deleteMemory(item, "gallery-public", item.public_path, deleteButton);
           });
+
           card.append(deleteButton);
         }
 
@@ -825,7 +717,7 @@
       });
     }
 
-        // Image viewer
+    // Image viewer
     function openImage(url) {
       $("lightboxVideo").pause();
       $("lightboxVideo").removeAttribute("src");
@@ -864,10 +756,9 @@
       const file = $("imageFile").files[0];
       const title = $("imageTitle").value.trim();
       const description = $("imageDescription").value.trim();
-      const category = $("imageCategory").value;
       const button = $("uploadButton");
 
-      if (!file || !title || !category) return;
+      if (!file || !title) return;
 
       const maxFileSize = 25 * 1024 * 1024;
 
@@ -903,7 +794,6 @@
           .insert({
             title,
             description,
-            category,
             storage_path: path,
             public_path: null,
             status: "pending"
@@ -1212,24 +1102,26 @@
     });
 
    
-// Floating hearts and peonies
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+// Floating hearts and peonies (enabled on desktop and mobile)
+// Keep the animation gentle and lightweight so it also works on phones.
+{
   const decorations = ["♡", "🌸", "🌺", "❀", "♡"];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const interval = reducedMotion ? 2200 : 1400;
 
-  setInterval(() => {
+  function addFloatingDecoration() {
     const decoration = document.createElement("span");
-
     decoration.className = "floating-heart";
-    decoration.textContent =
-      decorations[Math.floor(Math.random() * decorations.length)];
-
-    decoration.style.left = Math.random() * 100 + "vw";
+    decoration.setAttribute("aria-hidden", "true");
+    decoration.textContent = decorations[Math.floor(Math.random() * decorations.length)];
+    decoration.style.left = (4 + Math.random() * 92) + "vw";
     decoration.style.fontSize = (18 + Math.random() * 22) + "px";
-
     document.body.appendChild(decoration);
+    window.setTimeout(() => decoration.remove(), 9000);
+  }
 
-    setTimeout(() => decoration.remove(), 9000);
-  }, 1100);
+  addFloatingDecoration();
+  window.setInterval(addFloatingDecoration, interval);
 }
 
 // Load the public gallery when the page opens
