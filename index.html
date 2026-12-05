@@ -414,7 +414,60 @@ main > section:nth-of-type(3) p {
   font-size: 13px;
   margin: 5px 0;
 }
+/* Memories & More gallery-focused layout */
 
+header {
+  padding: 18px 4%;
+}
+
+header h1 {
+  margin-bottom: 12px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-actions input {
+  flex: 1;
+  margin: 0;
+}
+
+#toggleUploadButton {
+  white-space: nowrap;
+  padding: 9px 15px;
+  font-size: 12px;
+  border-radius: 22px;
+  margin: 0;
+}
+
+#uploadSection {
+  max-width: 480px;
+  margin: 20px auto;
+}
+
+#gallerySection {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto 28px;
+}
+
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 25px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+
+  #toggleUploadButton {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+}
 </style>
 
 </style>
@@ -423,14 +476,18 @@ main > section:nth-of-type(3) p {
 <body>
 
 <header>
-<h1>Memories &amp; More</h1>
-<input id="search" type="search" placeholder="Search images...">
+  <h1>Memories &amp; More</h1>
+  <div class="header-actions">
+    <input id="search" type="search" placeholder="Search images...">
+    <button id="toggleUploadButton" type="button">+ Upload a Memory</button>
+  </div>
 </header>
 
 <main>
 
-<section>
-<h2>Share an Image</h2>
+<section id="gallerySection">
+<section id="uploadSection" class="hidden">
+<h2>Upload a Memory</h2>
 <p>Have an image you'd like to share? Submit it here. Images are reviewed before appearing in the public gallery.</p>
 
 <form id="uploadForm">
@@ -485,7 +542,17 @@ let currentSession = null;
 let galleryImages = [];
 
 const $ = id => document.getElementById(id);
+$("toggleUploadButton").addEventListener("click",()=>{
+  const panel = $("uploadSection");
+  const isHidden = panel.classList.toggle("hidden");
 
+  $("toggleUploadButton").textContent =
+    isHidden ? "+ Upload a Memory" : "Close Upload";
+
+  if(!isHidden){
+    panel.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+});
 function showStatus(id,message){
   $(id).textContent = message;
 }
