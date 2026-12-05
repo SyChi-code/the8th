@@ -494,13 +494,16 @@
     const SUPABASE_URL = "https://yhadeycxgtvcyqclrqkm.supabase.co";
     const SUPABASE_KEY = "sb_publishable_AYXCd2XLkMcxYd4H3cWYvw_3K-KurtZ";
     const OWNER_EMAIL = "symonchristian.work@gmail.com";
-    const SITE_URL = "https://symonchristianwork-code.github.io/my-image-gallery/";
+    const SITE_URL = "https://bubba-memories-and-more.pages.dev/";
 
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     const $ = (id) => document.getElementById(id);
 
     let currentSession = null;
     let galleryImages = [];
+    // Prevent overlapping refreshes from rendering the same cards twice.
+    let galleryLoadId = 0;
+    let pendingLoadId = 0;
 
     function showStatus(id, message) {
       $(id).textContent = message;
@@ -547,6 +550,7 @@
 
     // Public gallery
     async function loadGallery() {
+      const thisLoadId = ++galleryLoadId;
       const gallery = $("gallery");
       gallery.innerHTML = "";
       showStatus("galleryStatus", "Loading images...");
@@ -557,6 +561,9 @@
         .eq("status", "approved")
         .not("public_path", "is", null)
         .order("created_at", { ascending: false });
+
+      // Ignore an older request if a newer refresh has started.
+      if (thisLoadId !== galleryLoadId) return;
 
       if (error) {
         showStatus("galleryStatus", "Unable to load images: " + error.message);
@@ -778,6 +785,7 @@
 
     // Owner approval dashboard
     async function loadPending() {
+      const thisLoadId = ++pendingLoadId;
       showStatus("adminStatus", "Loading submissions...");
       $("pendingList").innerHTML = "";
 
@@ -786,6 +794,9 @@
         .select("*")
         .eq("status", "pending")
         .order("created_at", { ascending: true });
+
+      // Ignore an older request if a newer refresh has started.
+      if (thisLoadId !== pendingLoadId) return;
 
       if (error) {
         showStatus("adminStatus", "Unable to load submissions: " + error.message);
@@ -800,6 +811,9 @@
       showStatus("adminStatus", data.length + " submission(s) awaiting review.");
 
       for (const item of data) {
+        // A newer refresh may have replaced this list while a preview was downloading.
+        if (thisLoadId !== pendingLoadId) return;
+
         const box = document.createElement("div");
         box.className = "pending-item";
 
@@ -836,6 +850,9 @@
         const { data: fileData, error: fileError } = await db.storage
           .from("gallery-pending")
           .download(item.storage_path);
+
+        // Do not let an older refresh add previews or cards after a newer one.
+        if (thisLoadId !== pendingLoadId) return;
 
         if (fileError) {
           previewStatus.textContent = "Preview unavailable: " + fileError.message;
