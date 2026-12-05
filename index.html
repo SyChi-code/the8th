@@ -275,12 +275,71 @@ section p {
 /* Compact upload and login sections */
 
 /* Smaller upload and login cards */
-main > section:first-child,
-main > section:nth-of-type(3) {
+
+/* Extra compact Peony upload and login cards */
+
+main > section:first-child {
+  max-width: 350px !important;
   width: 100%;
-  max-width: 520px !important;
-  padding: 14px 18px !important;
-  margin: 15px auto 22px !important;
+  margin: 12px auto 22px !important;
+  padding: 12px 16px !important;
+  border-radius: 16px;
+  background: #fff7f9;
+}
+
+main > section:nth-of-type(3) {
+  max-width: 360px !important;
+  width: 100%;
+  margin: 20px auto !important;
+  padding: 20px !important;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(185,79,117,.10);
+}
+
+main > section:first-child h2,
+main > section:nth-of-type(3) h2 {
+  font-size: 18px !important;
+  margin: 0 0 7px !important;
+}
+
+main > section:first-child p,
+main > section:nth-of-type(3) p {
+  font-size: 12px !important;
+  margin: 4px 0 8px !important;
+}
+
+#uploadForm,
+#loginForm {
+  max-width: 100% !important;
+}
+
+#uploadForm input,
+#uploadForm textarea,
+#loginForm input {
+  padding: 8px 10px !important;
+  margin: 4px 0 !important;
+  font-size: 12px !important;
+  border-radius: 10px;
+}
+
+#uploadForm textarea {
+  min-height: 45px !important;
+}
+
+#uploadForm button,
+#loginForm button {
+  padding: 9px 15px !important;
+  font-size: 12px !important;
+  width: 100%;
+  margin: 5px 0 !important;
+}
+
+#uploadStatus,
+#loginStatus {
+  font-size: 11px;
+}
+
 }
 
 main > section:first-child h2,
