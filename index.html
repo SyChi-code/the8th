@@ -490,13 +490,20 @@ header h1 {
 <h2>Upload a Memory</h2>
 <p>Have an image you'd like to share? Submit it here. Images are reviewed before appearing in the public gallery.</p>
 
-<form id="uploadForm">
-<input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
-<input id="imageTitle" type="text" maxlength="120" placeholder="Image title" required>
-<textarea id="imageDescription" maxlength="500" placeholder="Description (optional)"></textarea>
-<button id="uploadButton" type="submit">Submit Image</button>
-</form>
-<div id="uploadStatus" class="status"></div>
+
+<button id="toggleUpload" class="upload-memory-tab" type="button">
+  Upload a memory
+</button>
+
+<div id="uploadArea" hidden>
+  <form id="uploadForm">
+    <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
+    <input id="imageTitle" type="text" maxlength="120" placeholder="Image title" required>
+    <textarea id="imageDescription" maxlength="500" placeholder="Description (optional)"></textarea>
+    <button id="uploadButton" type="submit">Submit Image</button>
+  </form>
+</div>
+
 </section>
 
 <section>
