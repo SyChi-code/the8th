@@ -304,6 +304,25 @@
       background: #1f1720;
     }
 
+    .delete-memory-button {
+      background: #815b6b;
+      box-shadow: none;
+      font-size: 12px;
+      padding: 8px 14px;
+    }
+
+    .delete-memory-button:hover {
+      background: #a33f55;
+    }
+
+    .gallery-delete-button {
+      display: block;
+      width: 100%;
+      margin: 8px 0 2px;
+      padding: 8px;
+      font-size: 12px;
+    }
+
     #logoutButton { background: #815b6b; }
 
     #lightbox {
@@ -584,6 +603,20 @@
         title.textContent = item.title;
 
         card.append(media, title);
+
+        // Only the signed-in owner can see the Delete button
+        if (currentSession && currentSession.user.email?.toLowerCase() === OWNER_EMAIL) {
+          const deleteButton = document.createElement("button");
+          deleteButton.textContent = "Delete Memory";
+          deleteButton.className = "delete-memory-button gallery-delete-button";
+          deleteButton.addEventListener("click", (event) => {
+            event.stopPropagation();
+            deleteMemory(item, "gallery-public", item.public_path, deleteButton);
+          });
+
+          card.append(deleteButton);
+        }
+
         gallery.append(card);
       });
     }
@@ -723,6 +756,7 @@
       if (!session) {
         $("adminPanel").classList.add("hidden");
         $("logoutButton").classList.add("hidden");
+        await loadGallery();
         return;
       }
 
@@ -739,6 +773,7 @@
       showStatus("loginStatus", "You are signed in as the website owner.");
 
       await loadPending();
+      await loadGallery();
     }
 
     // Owner approval dashboard
@@ -787,7 +822,14 @@
         rejectButton.textContent = "Reject";
         rejectButton.addEventListener("click", () => rejectImage(item, rejectButton));
 
-        actions.append(approveButton, rejectButton);
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-memory-button";
+        deleteButton.addEventListener("click", () => {
+          deleteMemory(item, "gallery-pending", item.storage_path, deleteButton);
+        });
+
+        actions.append(approveButton, rejectButton, deleteButton);
         box.append(heading, description, previewStatus, actions);
         $("pendingList").append(box);
 
@@ -818,6 +860,53 @@
           box.insertBefore(preview, previewStatus);
           previewStatus.remove();
         }
+      }
+    }
+
+    // Permanently delete an approved or pending memory
+    async function deleteMemory(item, bucket, filePath, button) {
+      if (
+        !currentSession ||
+        currentSession.user.email?.toLowerCase() !== OWNER_EMAIL
+      ) {
+        showStatus("adminStatus", "Only the website owner can delete memories.");
+        return;
+      }
+
+      const confirmed = confirm(
+        `Permanently delete "${item.title}"?\n\nThis will remove the file and cannot be undone.`
+      );
+
+      if (!confirmed) return;
+
+      button.disabled = true;
+      showStatus("adminStatus", "Deleting memory...");
+
+      try {
+        // Remove the actual image or video from Supabase Storage
+        const { error: storageError } = await db.storage
+          .from(bucket)
+          .remove([filePath]);
+
+        if (storageError) throw storageError;
+
+        // Remove the corresponding database record
+        const { error: databaseError } = await db
+          .from("gallery_submissions")
+          .delete()
+          .eq("id", item.id);
+
+        if (databaseError) throw databaseError;
+
+        showStatus("adminStatus", "Memory permanently deleted.");
+
+        // Refresh both sections
+        await loadPending();
+        await loadGallery();
+
+      } catch (error) {
+        showStatus("adminStatus", "Deletion failed: " + error.message);
+        button.disabled = false;
       }
     }
 
@@ -929,10 +1018,6 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
 // Load the public gallery when the page opens
 loadGallery();
-
-
-    // Load the public gallery when the page opens
-    loadGallery();
   </script>
 </body>
 </html>
