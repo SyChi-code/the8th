@@ -273,9 +273,51 @@ section p {
 }
   
 /* Compact upload and login sections */
+
+/* Smaller upload and login cards */
+main > section:first-child,
+main > section:nth-of-type(3) {
+  width: 100%;
+  max-width: 520px !important;
+  padding: 14px 18px !important;
+  margin: 15px auto 22px !important;
+}
+
+main > section:first-child h2,
+main > section:nth-of-type(3) h2 {
+  font-size: 19px !important;
+  margin: 0 0 8px !important;
+}
+
+main > section:first-child p,
+main > section:nth-of-type(3) p {
+  font-size: 12px !important;
+  margin: 4px 0 !important;
+}
+
 #uploadForm,
 #loginForm {
-  max-width: 460px;
+  max-width: 100% !important;
+}
+
+#uploadForm input,
+#uploadForm textarea,
+#loginForm input {
+  padding: 8px 12px !important;
+  margin: 4px 0 !important;
+  font-size: 13px !important;
+}
+
+#uploadForm textarea {
+  min-height: 48px !important;
+}
+
+#uploadForm button,
+#loginForm button {
+  padding: 9px 16px !important;
+  font-size: 12px !important;
+}
+
 }
 
 #uploadForm input,
