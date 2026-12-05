@@ -61,8 +61,64 @@
     }
 
     header h1::before {
-      content: '✿ ';
+      content: '🌸';
+      display: inline-block;
+      margin-right: 9px;
       color: var(--pink);
+      transform-origin: center;
+      animation: peonySpin 16s linear infinite;
+    }
+
+    @keyframes peonySpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    #musicButton {
+      position: fixed;
+      right: 24px;
+      bottom: 92px;
+      z-index: 80;
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 2px solid rgba(255,255,255,.9);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff7fa, #f5c8d9);
+      color: var(--deep-pink);
+      box-shadow: 0 8px 24px rgba(169,71,112,.28);
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    #musicButton span {
+      display: inline-block;
+      animation: peonySpin 12s linear infinite;
+    }
+
+    #musicButton:hover span {
+      animation-duration: 2.5s;
+    }
+
+    #musicButton:focus-visible {
+      outline: 3px solid var(--deep-pink);
+      outline-offset: 4px;
+    }
+
+    @media(max-width:700px) {
+      #musicButton {
+        right: 16px;
+        bottom: 82px;
+        width: 58px;
+        height: 58px;
+        font-size: 31px;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      header h1::before, #musicButton span { animation: none; }
     }
 
     .header-actions {
@@ -483,11 +539,22 @@
     </section>
   </main>
 
+  <button id="musicButton" type="button" aria-label="Open the music playlist" title="Open music playlist">
+    <span aria-hidden="true">🌸</span>
+  </button>
+
   <div id="lightbox" aria-label="Enlarged memory viewer">
     <button id="closeLightboxButton" type="button">Close ✕</button>
     <img id="lightboxImage" alt="Enlarged memory" class="hidden">
     <video id="lightboxVideo" class="hidden" controls playsinline></video>
   </div>
+
+  <!-- SCM Music Player: your YouTube playlist -->
+  <script
+    type="text/javascript"
+    src="https://www.scmplayer.net/script.js"
+    data-config="{'volume':35,'autoplay':false,'shuffle':false,'repeat':1,'placement':'bottom','showplaylist':false,'playlist':'https://www.youtube.com/playlist?list=PLgzTt0k8mXzE6H9DDgiY7Pd8pKZteis48'}">
+  </script>
 
   <script>
     // Supabase project settings
@@ -545,6 +612,28 @@
 
       if (!isNowHidden) {
         panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    // Floating peony music button: opens the SCM playlist and starts playback.
+    let scmPlaylistVisible = false;
+
+    $("musicButton").addEventListener("click", () => {
+      if (!window.SCM) {
+        $("musicButton").title = "Music player is still loading. Please try again.";
+        return;
+      }
+
+      scmPlaylistVisible = !scmPlaylistVisible;
+      window.SCM.showPlaylist(scmPlaylistVisible);
+
+      if (scmPlaylistVisible) {
+        window.SCM.play();
+        $("musicButton").title = "Hide playlist";
+        $("musicButton").setAttribute("aria-label", "Hide music playlist");
+      } else {
+        $("musicButton").title = "Open music playlist";
+        $("musicButton").setAttribute("aria-label", "Open the music playlist");
       }
     });
 
