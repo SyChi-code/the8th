@@ -1,1002 +1,694 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Memories &amp; More</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<style>
-
-<style>
-:root {
-  --pink: #d97996;
-  --deep-pink: #b94f75;
-  --blush: #fce8ed;
-  --pale: #fff7f8;
-  --cream: #fffdf9;
-  --text: #49343c;
-  --muted: #987d87;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: "Trebuchet MS", Arial, sans-serif;
-  background: var(--cream);
-  color: var(--text);
-}
-
-header {
-  padding: 24px 5%;
-  background: rgba(255, 253, 249, 0.96);
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  box-shadow: 0 3px 18px rgba(185, 79, 117, 0.08);
-  border-bottom: 1px solid #f7e4e9;
-}
-
-header h1 {
-  margin: 0 0 15px;
-  font-family: Georgia, serif;
-  font-size: 32px;
-  font-weight: normal;
-  letter-spacing: -1px;
-  color: var(--deep-pink);
-}
-
-header h1::before {
-  content: "✿ ";
-  color: var(--pink);
-}
-
-input,
-textarea,
-button {
-  font: inherit;
-}
-
-input,
-textarea {
-  padding: 13px 16px;
-  border: 1px solid #f0d5de;
-  border-radius: 16px;
-  width: 100%;
-  margin: 8px 0;
-  background: white;
-  color: var(--text);
-  outline: none;
-  transition: border .2s, box-shadow .2s;
-}
-
-input:focus,
-textarea:focus {
-  border-color: var(--pink);
-  box-shadow: 0 0 0 3px #d9799620;
-}
-
-input[type="file"] {
-  background: var(--pale);
-}
-
-textarea {
-  min-height: 90px;
-  resize: vertical;
-}
-
-button {
-  padding: 12px 21px;
-  border: 0;
-  border-radius: 30px;
-  background: var(--pink);
-  color: white;
-  cursor: pointer;
-  margin: 5px 3px;
-  font-weight: bold;
-  transition: background .2s, transform .2s;
-}
-
-button:hover {
-  background: var(--deep-pink);
-  transform: translateY(-1px);
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-main {
-  max-width: 1500px;
-  margin: auto;
-  padding: 28px 4%;
-}
-
-section {
-  background: white;
-  padding: 25px;
-  border: 1px solid #f5e4e9;
-  border-radius: 22px;
-  margin-bottom: 25px;
-  box-shadow: 0 5px 22px rgba(185, 79, 117, .045);
-}
-
-section h2 {
-  margin-top: 0;
-  font-family: Georgia, serif;
-  font-size: 25px;
-  font-weight: normal;
-  color: var(--deep-pink);
-}
-
-section p {
-  line-height: 1.6;
-  color: var(--muted);
-}
-
-#gallery {
-  columns: 5 190px;
-  column-gap: 17px;
-}
-
-.image-card {
-  break-inside: avoid;
-  margin-bottom: 18px;
-  cursor: pointer;
-  position: relative;
-}
-
-.image-card img {
-  width: 100%;
-  display: block;
-  border-radius: 17px;
-  transition: transform .25s, box-shadow .25s;
-  box-shadow: 0 3px 12px rgba(80, 40, 55, .08);
-}
-
-.image-card:hover img {
-  transform: scale(1.015);
-  box-shadow: 0 8px 22px rgba(185, 79, 117, .17);
-}
-
-.image-card p {
-  margin: 8px 4px;
-  font-size: 14px;
-  font-weight: bold;
-  color: var(--text);
-}
-
-.hidden {
-  display: none !important;
-}
-
-.status {
-  font-size: 14px;
-  margin: 12px 0;
-  color: var(--deep-pink);
-  white-space: pre-wrap;
-}
-
-.pending-item {
-  border: 1px solid #f0d5de;
-  border-radius: 17px;
-  padding: 16px;
-  margin: 14px 0;
-  background: var(--pale);
-}
-
-.pending-item img {
-  max-width: 220px;
-  max-height: 220px;
-  object-fit: contain;
-  display: block;
-  margin: 12px 0;
-  border-radius: 12px;
-}
-
-#lightbox {
-  position: fixed;
-  inset: 0;
-  background: rgba(55, 25, 38, .94);
-  z-index: 20;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-#lightbox img {
-  max-width: 95%;
-  max-height: 90vh;
-  object-fit: contain;
-  border-radius: 12px;
-}
-
-#lightbox button {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-}
-
-#logoutButton {
-  background: #815b6b;
-}
-
-@media (min-width: 1200px) {
-  #gallery {
-    columns: 5 200px;
-  }
-}
-
-@media (max-width: 900px) {
-  #gallery {
-    columns: 4 170px;
-  }
-}
-
-@media (max-width: 600px) {
-  header {
-    padding: 18px 5%;
-  }
-
-  header h1 {
-    font-size: 27px;
-  }
-
-  main {
-    padding: 18px 4%;
-  }
-
-  section {
-    padding: 18px;
-    border-radius: 17px;
-  }
-
-  #gallery {
-    columns: 2 130px;
-    column-gap: 11px;
-  }
-
-  .image-card {
-    margin-bottom: 12px;
-  }
-
-  .image-card img {
-    border-radius: 13px;
-  }
-}
-  
-/* Compact upload and login sections */
-
-/* Smaller upload and login cards */
-
-/* Extra compact Peony upload and login cards */
-
-main > section:first-child {
-  max-width: 350px !important;
-  width: 100%;
-  margin: 12px auto 22px !important;
-  padding: 12px 16px !important;
-  border-radius: 16px;
-  background: #fff7f9;
-}
-
-main > section:nth-of-type(3) {
-  max-width: 360px !important;
-  width: 100%;
-  margin: 20px auto !important;
-  padding: 20px !important;
-  border-radius: 16px;
-  text-align: center;
-  box-shadow: 0 5px 20px rgba(185,79,117,.10);
-}
-
-main > section:first-child h2,
-main > section:nth-of-type(3) h2 {
-  font-size: 18px !important;
-  margin: 0 0 7px !important;
-}
-
-main > section:first-child p,
-main > section:nth-of-type(3) p {
-  font-size: 12px !important;
-  margin: 4px 0 8px !important;
-}
-
-#uploadForm,
-#loginForm {
-  max-width: 100% !important;
-}
-
-#uploadForm input,
-#uploadForm textarea,
-#loginForm input {
-  padding: 8px 10px !important;
-  margin: 4px 0 !important;
-  font-size: 12px !important;
-  border-radius: 10px;
-}
-
-#uploadForm textarea {
-  min-height: 45px !important;
-}
-
-#uploadForm button,
-#loginForm button {
-  padding: 9px 15px !important;
-  font-size: 12px !important;
-  width: 100%;
-  margin: 5px 0 !important;
-}
-
-#uploadStatus,
-#loginStatus {
-  font-size: 11px;
-}
-
-}
-
-main > section:first-child h2,
-main > section:nth-of-type(3) h2 {
-  font-size: 19px !important;
-  margin: 0 0 8px !important;
-}
-
-main > section:first-child p,
-main > section:nth-of-type(3) p {
-  font-size: 12px !important;
-  margin: 4px 0 !important;
-}
-
-#uploadForm,
-#loginForm {
-  max-width: 100% !important;
-}
-
-#uploadForm input,
-#uploadForm textarea,
-#loginForm input {
-  padding: 8px 12px !important;
-  margin: 4px 0 !important;
-  font-size: 13px !important;
-}
-
-#uploadForm textarea {
-  min-height: 48px !important;
-}
-
-#uploadForm button,
-#loginForm button {
-  padding: 9px 16px !important;
-  font-size: 12px !important;
-}
-
-}
-
-#uploadForm input,
-#uploadForm textarea,
-#loginForm input {
-  padding: 10px 13px;
-  font-size: 14px;
-  margin: 5px 0;
-}
-
-#uploadForm textarea {
-  min-height: 65px;
-}
-
-#uploadForm button,
-#loginForm button {
-  padding: 10px 18px;
-  font-size: 13px;
-}
-
-main > section:first-child,
-main > section:nth-of-type(3) {
-  padding: 17px 21px;
-  max-width: 680px;
-}
-
-main > section:first-child h2,
-main > section:nth-of-type(3) h2 {
-  font-size: 21px;
-  margin-bottom: 8px;
-}
-
-main > section:first-child p,
-main > section:nth-of-type(3) p {
-  font-size: 13px;
-  margin: 5px 0;
-}
-/* Memories & More gallery-focused layout */
-
-header {
-  padding: 18px 4%;
-}
-
-header h1 {
-  margin-bottom: 12px;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.header-actions input {
-  flex: 1;
-  margin: 0;
-}
-
-
-#toggleUploadButton {
-  display: block !important;
-  position: fixed !important;
-  top: 20px !important;
-  right: 20px !important;
-  z-index: 99999 !important;
-
-  background-color: #ff0080 !important;
-  color: #ffffff !important;
-
-  border: 2px solid #ff0080 !important;
-  border-radius: 30px !important;
-
-  padding: 12px 22px !important;
-  font-size: 14px !important;
-  font-weight: bold !important;
-
-  width: auto !important;
-  min-width: 145px !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-
-  box-shadow: 0 4px 15px rgba(255, 0, 128, 0.4) !important;
-}
-
-#toggleUploadButton:hover {
-  background-color: #e60073 !important;
-  border-color: #e60073 !important;
-}
-
-}
-
-  white-space: nowrap;
-  padding: 9px 15px;
-  font-size: 12px;
-  border-radius: 22px;
-  margin: 0;
-}
-
-#uploadSection {
-  max-width: 480px;
-  margin: 20px auto;
-}
-
-#gallerySection {
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto 28px;
-}
-
-@media (max-width: 600px) {
-  header h1 {
-    font-size: 25px;
-  }
-
-  .header-actions {
-    gap: 7px;
-  }
-
-  #toggleUploadButton {
-    padding: 9px 10px;
-    font-size: 11px;
-  }
-}
-.upload-memory-tab {
-  position: fixed !important;
-  top: 18px !important;
-  right: 22px !important;
-  z-index: 9999 !important;
-  background: #ff1493 !important;
-  color: white !important;
-  border: none !important;
-  border-radius: 20px !important;
-  padding: 9px 16px !important;
-  font-size: 12px !important;
-  font-weight: bold !important;
-  cursor: pointer;
-  box-shadow: 0 3px 12px rgba(255, 20, 147, .3);
-}
-
-#uploadArea {
-  position: fixed;
-  top: 65px;
-  right: 22px;
-  z-index: 9998;
-  width: 280px;
-  padding: 15px;
-  background: #fff0f6;
-  border: 1px solid #ffb6d5;
-  border-radius: 14px;
-  box-shadow: 0 5px 20px rgba(185, 79, 117, .15);
-}
-
-#uploadArea[hidden] {
-  display: none !important;
-}
-
-
-#toggleOwnerButton {
-  display: inline-block !important;
-  background: #ff0080 !important;
-  color: #ffffff !important;
-  border: 2px solid #ff0080 !important;
-  border-radius: 30px !important;
-  padding: 12px 18px !important;
-  font-size: 13px !important;
-  font-weight: bold !important;
-  cursor: pointer;
-  width: auto !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  white-space: nowrap;
-}
-
-#toggleOwnerButton:hover {
-  background: #e60073 !important;
-  color: #ffffff !important;
-}
-
-
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memories &amp; More</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --pink: #ff1493;
+      --deep-pink: #c21868;
+      --blush: #fce8ef;
+      --pale: #fff7fa;
+      --cream: #fffdfb;
+      --text: #49343c;
+      --muted: #987d87;
+      --border: #f1dce4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--cream);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 18px 4%;
+      background: rgba(255, 253, 251, .97);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 3px 18px rgba(185, 79, 117, .08);
+    }
+
+    .header-inner {
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0 0 12px;
+      color: var(--deep-pink);
+      font: normal 32px Georgia, serif;
+      letter-spacing: -1px;
+    }
+
+    header h1::before {
+      content: "✿ ";
+      color: var(--pink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input, textarea, button { font: inherit; }
+
+    input, textarea {
+      width: 100%;
+      margin: 6px 0;
+      padding: 11px 14px;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(255, 20, 147, .10);
+    }
+
+    input[type="file"] { background: var(--pale); }
+
+    textarea {
+      min-height: 65px;
+      resize: vertical;
+    }
+
+    button {
+      margin: 4px 0;
+      padding: 10px 17px;
+      color: #fff;
+      background: var(--pink);
+      border: 0;
+      border-radius: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s, transform .2s;
+    }
+
+    button:hover {
+      background: var(--deep-pink);
+      transform: translateY(-1px);
+    }
+
+    button:disabled { opacity: .55; cursor: not-allowed; }
+
+    .header-actions input {
+      flex: 1;
+      min-width: 100px;
+      margin: 0;
+    }
+
+    #toggleUploadButton, #toggleOwnerButton {
+      padding: 9px 15px;
+      font-size: 12px;
+      background: var(--pink);
+      box-shadow: 0 3px 12px rgba(255, 20, 147, .18);
+    }
+
+    main {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 26px 4%;
+    }
+
+    section {
+      margin: 0 auto 22px;
+      padding: 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 5px 22px rgba(185, 79, 117, .045);
+    }
+
+    section h2 {
+      margin: 0 0 12px;
+      color: var(--deep-pink);
+      font: normal 24px Georgia, serif;
+    }
+
+    section p {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .hidden { display: none !important; }
+
+    #uploadSection, #ownerLoginSection {
+      width: min(100%, 390px);
+      padding: 16px;
+      background: var(--pale);
+    }
+
+    #uploadSection h2, #ownerLoginSection h2 {
+      font-size: 20px;
+    }
+
+    #uploadForm input, #uploadForm textarea, #loginForm input {
+      padding: 9px 11px;
+      font-size: 13px;
+    }
+
+    #uploadForm button, #loginForm button {
+      width: 100%;
+      padding: 9px 14px;
+      font-size: 12px;
+    }
+
+    #gallerySection {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    #gallery {
+      columns: 5 190px;
+      column-gap: 17px;
+    }
+
+    .image-card {
+      position: relative;
+      break-inside: avoid;
+      margin: 0 0 18px;
+      cursor: pointer;
+    }
+
+    .image-card img {
+      display: block;
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 3px 12px rgba(80, 40, 55, .08);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .image-card:hover img {
+      transform: scale(1.015);
+      box-shadow: 0 8px 22px rgba(185, 79, 117, .17);
+    }
+
+    .image-card p {
+      margin: 8px 4px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .status {
+      margin: 10px 0;
+      color: var(--deep-pink);
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+
+    .pending-item {
+      margin: 14px 0;
+      padding: 16px;
+      background: var(--pale);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .pending-item img {
+      display: block;
+      max-width: 220px;
+      max-height: 220px;
+      margin: 12px 0;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    #logoutButton { background: #815b6b; }
+
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(55, 25, 38, .94);
+    }
+
+    #lightbox img {
+      max-width: 95%;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    #lightbox button {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+    }
+
+    @media (max-width: 900px) {
+      #gallery { columns: 4 160px; }
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 15px 4%; }
+      header h1 { font-size: 26px; }
+      .header-actions { flex-wrap: wrap; gap: 6px; }
+      .header-actions input { flex-basis: 100%; }
+      #toggleUploadButton, #toggleOwnerButton { flex: 1; }
+      main { padding: 18px 4%; }
+      section { padding: 16px; }
+      #gallery { columns: 2 125px; column-gap: 11px; }
+      .image-card { margin-bottom: 12px; }
+      .image-card img { border-radius: 13px; }
+    }
+  </style>
 </head>
 
 <body>
+  <header>
+    <div class="header-inner">
+      <h1>Memories &amp; More</h1>
+      <div class="header-actions">
+        <input id="search" type="search" placeholder="Search images..." aria-label="Search images">
+        <button id="toggleUploadButton" type="button">+ Upload a Memory</button>
+        <button id="toggleOwnerButton" type="button">Owner Login</button>
+      </div>
+    </div>
+  </header>
 
-<header>
-  <h1>Memories &amp; More</h1>
-  <div class="header-actions">
-  <input id="search" type="search" placeholder="Search images...">
-  <button id="toggleUploadButton" type="button">+ Upload a Memory</button>
-  <button id="toggleOwnerButton" type="button">Owner Login</button>
-</div>
-</header>
+  <main>
+    <section id="uploadSection" class="hidden">
+      <h2>Upload a Memory</h2>
+      <form id="uploadForm">
+        <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
+        <input id="imageTitle" type="text" maxlength="120" placeholder="Image title" required>
+        <textarea id="imageDescription" maxlength="500" placeholder="Description (optional)"></textarea>
+        <button id="uploadButton" type="submit">Submit Image</button>
+        <div id="uploadStatus" class="status"></div>
+      </form>
+    </section>
 
-<main>
+    <section id="ownerLoginSection" class="hidden">
+      <h2>Owner Login</h2>
+      <p>Sign in with the owner email address to review image submissions.</p>
+      <form id="loginForm">
+        <input id="ownerEmail" type="email" value="symonchristian.work@gmail.com" required>
+        <button id="loginButton" type="submit">Send Login Link</button>
+      </form>
+      <div id="loginStatus" class="status"></div>
+      <button id="logoutButton" class="hidden" type="button">Log Out</button>
+    </section>
 
+    <section id="gallerySection">
+      <h2>Gallery</h2>
+      <div id="gallery"></div>
+      <div id="galleryStatus" class="status">Loading images...</div>
+    </section>
 
-<section id="uploadSection" class="hidden">
-  <form id="uploadForm">
-    <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
-    <input id="imageTitle" type="text" maxlength="120" placeholder="Image title" required>
-    <textarea id="imageDescription" maxlength="500" placeholder="Description (optional)"></textarea>
-    <button id="uploadButton" type="submit">Submit Image</button>
-    <div id="uploadStatus" class="status"></div>
-  </form>
-</section>
+    <section id="adminPanel" class="hidden">
+      <h2>Approval Dashboard</h2>
+      <p>Review submitted images below. Approving an image makes it publicly visible.</p>
+      <div id="adminStatus" class="status"></div>
+      <div id="pendingList"></div>
+    </section>
+  </main>
 
-<section id="gallerySection">
-  <h2>Gallery</h2>
-  <div id="gallery" class="gallery"></div>
-  <div id="galleryStatus" class="status">Loading images...</div>
-</section>
+  <div id="lightbox" aria-label="Enlarged image viewer">
+    <button id="closeLightboxButton" type="button">Close ✕</button>
+    <img id="lightboxImage" alt="Enlarged image">
+  </div>
 
-<section id="ownerLoginSection" class="hidden">
-  <h2>Owner Login</h2>
-  <p>Sign in with the owner email address to review image submissions.</p>
-  <form id="loginForm">
-    <input id="ownerEmail" type="email" value="symonchristian.work@gmail.com" required>
-    <button id="loginButton" type="submit">Send Login Link</button>
-  </form>
-  <div id="loginStatus" class="status"></div>
-  <button id="logoutButton" class="hidden" type="button">Log Out</button>
-</section>
+  <script>
+    // Supabase project settings
+    const SUPABASE_URL = "https://yhadeycxgtvcyqclrqkm.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_AYXCd2XLkMcxYd4H3cWYvw_3K-KurtZ";
+    const OWNER_EMAIL = "symonchristian.work@gmail.com";
+    const SITE_URL = "https://symonchristianwork-code.github.io/my-image-gallery/";
 
-<section id="adminPanel" class="hidden">
-<h2>Approval Dashboard</h2>
-<p>Review submitted images below. Approving an image makes it publicly visible.</p>
-<div id="adminStatus" class="status"></div>
-<div id="pendingList"></div>
-</section>
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const $ = (id) => document.getElementById(id);
 
-</main>
+    let currentSession = null;
+    let galleryImages = [];
 
-<div id="lightbox">
-<button type="button" onclick="closeImage()">Close ✕</button>
-<img id="lightboxImage" alt="Enlarged image">
-</div>
+    function showStatus(id, message) {
+      $(id).textContent = message;
+    }
 
-<script>
-const SUPABASE_URL = "https://yhadeycxgtvcyqclrqkm.supabase.co";
-const SUPABASE_KEY = "sb_publishable_AYXCd2XLkMcxYd4H3cWYvw_3K-KurtZ";
-const OWNER_EMAIL = "symonchristian.work@gmail.com";
-const SITE_URL = "https://symonchristianwork-code.github.io/my-image-gallery/";
+    function safeFilename(name) {
+      return name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-100) || "image";
+    }
 
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-let currentSession = null;
-let galleryImages = [];
-
-const $ = id => document.getElementById(id);
-
-$("toggleUploadButton").addEventListener("click", () => {
-  const panel = $("uploadSection");
-  const isHidden = panel.classList.toggle("hidden");
-
-  $("toggleUploadButton").textContent =
-    isHidden ? "+ Upload a Memory" : "Close Upload";
-});
-
-$("toggleOwnerButton").addEventListener("click", () => {
-  const panel = $("ownerLoginSection");
-  const isHidden = panel.classList.toggle("hidden");
-
-  $("toggleOwnerButton").textContent =
-    isHidden ? "Owner Login" : "Close Login";
-});
-
-
-  if (!isHidden) {
-    panel.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
+    // Header controls: each button controls only its own panel.
+    $("toggleUploadButton").addEventListener("click", () => {
+      const panel = $("uploadSection");
+      const isNowHidden = panel.classList.toggle("hidden");
+      $("toggleUploadButton").textContent = isNowHidden ? "+ Upload a Memory" : "Close Upload";
+      if (!isNowHidden) panel.scrollIntoView({ behavior: "smooth", block: "center" });
     });
-  }
-});
-  const panel = $("uploadSection");
-  const isHidden = panel.classList.toggle("hidden");
 
-  $("toggleUploadButton").textContent =
-    isHidden ? "+ Upload a Memory" : "Close Upload";
+    $("toggleOwnerButton").addEventListener("click", () => {
+      const panel = $("ownerLoginSection");
+      const isNowHidden = panel.classList.toggle("hidden");
+      $("toggleOwnerButton").textContent = isNowHidden ? "Owner Login" : "Close Login";
+      if (!isNowHidden) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
 
-  if(!isHidden){
-    panel.scrollIntoView({behavior:"smooth",block:"start"});
-  }
-});
-function showStatus(id,message){
-  $(id).textContent = message;
-}
+    // Public gallery
+    async function loadGallery() {
+      const gallery = $("gallery");
+      gallery.innerHTML = "";
+      showStatus("galleryStatus", "Loading images...");
 
-function safeFilename(name){
-  return name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100) || "image";
-}
+      const { data, error } = await db
+        .from("gallery_submissions")
+        .select("id,title,description,public_path,created_at")
+        .eq("status", "approved")
+        .not("public_path", "is", null)
+        .order("created_at", { ascending: false });
 
-async function loadGallery(){
-  const gallery = $("gallery");
-  gallery.innerHTML = "";
-  showStatus("galleryStatus","Loading images...");
+      if (error) {
+        showStatus("galleryStatus", "Unable to load images: " + error.message);
+        return;
+      }
 
-  const {data,error} = await db
-    .from("gallery_submissions")
-    .select("id,title,description,public_path,created_at")
-    .eq("status","approved")
-    .not("public_path","is",null)
-    .order("created_at",{ascending:false});
+      galleryImages = data || [];
 
-  if(error){
-    showStatus("galleryStatus","Unable to load images: "+error.message);
-    return;
-  }
+      if (!galleryImages.length) {
+        showStatus("galleryStatus", "No approved images yet. Be the first to submit one!");
+        return;
+      }
 
-  galleryImages = data || [];
+      showStatus("galleryStatus", "");
 
-  if(!galleryImages.length){
-    showStatus("galleryStatus","No approved images yet. Be the first to submit one!");
-    return;
-  }
+      galleryImages.forEach((item) => {
+        const { data: urlData } = db.storage
+          .from("gallery-public")
+          .getPublicUrl(item.public_path);
 
-  showStatus("galleryStatus","");
+        const card = document.createElement("div");
+        card.className = "image-card";
+        card.dataset.title = (item.title + " " + (item.description || "")).toLowerCase();
 
-  galleryImages.forEach(item=>{
-    const {data:urlData} = db.storage
-      .from("gallery-public")
-      .getPublicUrl(item.public_path);
+        const img = document.createElement("img");
+        img.src = urlData.publicUrl;
+        img.alt = item.title;
+        img.loading = "lazy";
+        img.addEventListener("click", () => openImage(urlData.publicUrl));
 
-    const card = document.createElement("div");
-    card.className = "image-card";
-    card.dataset.title = (item.title+" "+(item.description||"")).toLowerCase();
+        const title = document.createElement("p");
+        title.textContent = item.title;
 
-    const img = document.createElement("img");
-    img.src = urlData.publicUrl;
-    img.alt = item.title;
-    img.loading = "lazy";
-    img.addEventListener("click",()=>openImage(urlData.publicUrl));
-
-    const title = document.createElement("p");
-    title.textContent = item.title;
-
-    card.append(img,title);
-    gallery.append(card);
-  });
-
-  filterGallery();
-}
-
-function filterGallery(){
-  const term = $("search").value.toLowerCase().trim();
-  document.querySelectorAll(".image-card").forEach(card=>{
-    card.style.display = card.dataset.title.includes(term) ? "" : "none";
-  });
-}
-
-$("search").addEventListener("input",filterGallery);
-
-function openImage(url){
-  $("lightboxImage").src = url;
-  $("lightbox").style.display = "flex";
-}
-
-function closeImage(){
-  $("lightbox").style.display = "none";
-  $("lightboxImage").src = "";
-}
-
-$("lightbox").addEventListener("click",event=>{
-  if(event.target.id==="lightbox") closeImage();
-});
-
-$("uploadForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-
-  const file = $("imageFile").files[0];
-  const title = $("imageTitle").value.trim();
-  const description = $("imageDescription").value.trim();
-  const button = $("uploadButton");
-
-  if(!file || !title) return;
-
-  if(file.size > 5*1024*1024){
-    showStatus("uploadStatus","Please choose an image smaller than 5 MB.");
-    return;
-  }
-
-  const allowed = ["image/jpeg","image/png","image/webp","image/gif"];
-  if(!allowed.includes(file.type)){
-    showStatus("uploadStatus","Please upload a JPG, PNG, WebP, or GIF image.");
-    return;
-  }
-
-  button.disabled = true;
-  showStatus("uploadStatus","Uploading your image...");
-
-  const path = "pending/"+crypto.randomUUID()+"-"+safeFilename(file.name);
-
-  try{
-    const {error:uploadError} = await db.storage
-      .from("gallery-pending")
-      .upload(path,file,{contentType:file.type,upsert:false});
-
-    if(uploadError) throw uploadError;
-
-    const {error:insertError} = await db
-      .from("gallery_submissions")
-      .insert({
-        title,
-        description,
-        storage_path:path,
-        public_path:null,
-        status:"pending"
+        card.append(img, title);
+        gallery.append(card);
       });
 
-    if(insertError) throw insertError;
-
-    $("uploadForm").reset();
-    showStatus("uploadStatus","Thank you! Your image was submitted for review. It will appear after approval.");
-
-  }catch(error){
-    showStatus("uploadStatus","Submission failed: "+error.message);
-  }finally{
-    button.disabled = false;
-  }
-});
-
-$("loginForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-
-  const email = $("ownerEmail").value.trim().toLowerCase();
-
-  if(email !== OWNER_EMAIL){
-    showStatus("loginStatus","Only the website owner can sign in.");
-    return;
-  }
-
-  $("loginButton").disabled = true;
-  showStatus("loginStatus","Sending your secure login link...");
-
-  const {error} = await db.auth.signInWithOtp({
-    email:OWNER_EMAIL,
-    options:{
-      emailRedirectTo:SITE_URL,
-      shouldCreateUser:true
+      filterGallery();
     }
-  });
 
-  $("loginButton").disabled = false;
-
-  if(error){
-    showStatus("loginStatus","Login link could not be sent: "+error.message);
-  }else{
-    showStatus("loginStatus","Login link sent! Check your email and click the link to sign in.");
-  }
-});
-
-async function checkOwnerSession(session){
-  currentSession = session;
-
-  if(!session){
-    $("adminPanel").classList.add("hidden");
-    $("logoutButton").classList.add("hidden");
-    return;
-  }
-
-  const email = session.user.email?.toLowerCase();
-
-  if(email !== OWNER_EMAIL){
-    await db.auth.signOut();
-    showStatus("loginStatus","This account is not authorized as the website owner.");
-    return;
-  }
-
-  $("adminPanel").classList.remove("hidden");
-  $("logoutButton").classList.remove("hidden");
-  showStatus("loginStatus","You are signed in as the website owner.");
-  await loadPending();
-}
-
-async function loadPending(){
-  showStatus("adminStatus","Loading submissions...");
-  $("pendingList").innerHTML = "";
-
-  const {data,error} = await db
-    .from("gallery_submissions")
-    .select("*")
-    .eq("status","pending")
-    .order("created_at",{ascending:true});
-
-  if(error){
-    showStatus("adminStatus","Unable to load submissions: "+error.message);
-    return;
-  }
-
-  if(!data || !data.length){
-    showStatus("adminStatus","No pending submissions.");
-    return;
-  }
-
-  showStatus("adminStatus",data.length+" submission(s) awaiting review.");
-
-  for(const item of data){
-    const box = document.createElement("div");
-    box.className = "pending-item";
-
-    const heading = document.createElement("h3");
-    heading.textContent = item.title;
-
-    const description = document.createElement("p");
-    description.textContent = item.description || "No description";
-
-    const previewStatus = document.createElement("p");
-    previewStatus.textContent = "Loading preview...";
-
-    const actions = document.createElement("div");
-
-    const approveButton = document.createElement("button");
-    approveButton.textContent = "Approve";
-    approveButton.addEventListener("click",()=>approveImage(item,approveButton));
-
-    const rejectButton = document.createElement("button");
-    rejectButton.textContent = "Reject";
-    rejectButton.addEventListener("click",()=>rejectImage(item,rejectButton));
-
-    actions.append(approveButton,rejectButton);
-    box.append(heading,description,previewStatus,actions);
-    $("pendingList").append(box);
-
-    const {data:fileData,error:fileError} = await db.storage
-      .from("gallery-pending")
-      .download(item.storage_path);
-
-    if(fileError){
-      previewStatus.textContent = "Preview unavailable: "+fileError.message;
-    }else{
-      const img = document.createElement("img");
-      img.src = URL.createObjectURL(fileData);
-      img.alt = item.title;
-      img.onload = ()=>URL.revokeObjectURL(img.src);
-      previewStatus.textContent = "";
-      box.insertBefore(img,previewStatus);
-      previewStatus.remove();
+    function filterGallery() {
+      const term = $("search").value.toLowerCase().trim();
+      document.querySelectorAll(".image-card").forEach((card) => {
+        card.style.display = card.dataset.title.includes(term) ? "" : "none";
+      });
     }
-  }
-}
 
-async function approveImage(item,button){
-  if(!currentSession) return;
+    $("search").addEventListener("input", filterGallery);
 
-  button.disabled = true;
-  showStatus("adminStatus","Approving image...");
+    // Image viewer
+    function openImage(url) {
+      $("lightboxImage").src = url;
+      $("lightbox").style.display = "flex";
+    }
 
-  try{
-    const {data:fileData,error:downloadError} = await db.storage
-      .from("gallery-pending")
-      .download(item.storage_path);
+    function closeImage() {
+      $("lightbox").style.display = "none";
+      $("lightboxImage").src = "";
+    }
 
-    if(downloadError) throw downloadError;
+    $("closeLightboxButton").addEventListener("click", closeImage);
+    $("lightbox").addEventListener("click", (event) => {
+      if (event.target.id === "lightbox") closeImage();
+    });
 
-    const filename = safeFilename(item.storage_path.split("/").pop());
-    const publicPath = "approved/"+crypto.randomUUID()+"-"+filename;
+    // Visitor image submissions
+    $("uploadForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-    const {error:uploadError} = await db.storage
-      .from("gallery-public")
-      .upload(publicPath,fileData,{upsert:false});
+      const file = $("imageFile").files[0];
+      const title = $("imageTitle").value.trim();
+      const description = $("imageDescription").value.trim();
+      const button = $("uploadButton");
 
-    if(uploadError) throw uploadError;
+      if (!file || !title) return;
 
-    const {error:updateError} = await db
-      .from("gallery_submissions")
-      .update({
-        status:"approved",
-        public_path:publicPath,
-        approved_at:new Date().toISOString()
-      })
-      .eq("id",item.id)
-      .eq("status","pending");
+      if (file.size > 5 * 1024 * 1024) {
+        showStatus("uploadStatus", "Please choose an image smaller than 5 MB.");
+        return;
+      }
 
-    if(updateError) throw updateError;
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+      if (!allowedTypes.includes(file.type)) {
+        showStatus("uploadStatus", "Please upload a JPG, PNG, WebP, or GIF image.");
+        return;
+      }
 
-    showStatus("adminStatus","Image approved and published!");
-    await loadPending();
-    await loadGallery();
+      button.disabled = true;
+      showStatus("uploadStatus", "Uploading your image...");
 
-  }catch(error){
-    showStatus("adminStatus","Approval failed: "+error.message);
-    button.disabled = false;
-  }
-}
+      const path = "pending/" + crypto.randomUUID() + "-" + safeFilename(file.name);
 
-async function rejectImage(item,button){
-  if(!currentSession) return;
+      try {
+        const { error: uploadError } = await db.storage
+          .from("gallery-pending")
+          .upload(path, file, { contentType: file.type, upsert: false });
 
-  if(!confirm("Reject this image? It will not appear in the public gallery.")) return;
+        if (uploadError) throw uploadError;
 
-  button.disabled = true;
+        const { error: insertError } = await db
+          .from("gallery_submissions")
+          .insert({
+            title,
+            description,
+            storage_path: path,
+            public_path: null,
+            status: "pending"
+          });
 
-  const {error} = await db
-    .from("gallery_submissions")
-    .update({status:"rejected"})
-    .eq("id",item.id)
-    .eq("status","pending");
+        if (insertError) throw insertError;
 
-  if(error){
-    showStatus("adminStatus","Rejection failed: "+error.message);
-    button.disabled = false;
-  }else{
-    showStatus("adminStatus","Submission rejected.");
-    await loadPending();
-  }
-}
+        $("uploadForm").reset();
+        showStatus("uploadStatus", "Thank you! Your image was submitted for review. It will appear after approval.");
+      } catch (error) {
+        showStatus("uploadStatus", "Submission failed: " + error.message);
+      } finally {
+        button.disabled = false;
+      }
+    });
 
-$("logoutButton").addEventListener("click",async()=>{
-  await db.auth.signOut();
-  showStatus("loginStatus","You have been logged out.");
-});
+    // Owner sign-in
+    $("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-db.auth.onAuthStateChange((event,session)=>{
-  if(event==="INITIAL_SESSION" || event==="SIGNED_IN" || event==="SIGNED_OUT"){
-    setTimeout(()=>checkOwnerSession(session),0);
-  }
-});
+      const email = $("ownerEmail").value.trim().toLowerCase();
+      if (email !== OWNER_EMAIL) {
+        showStatus("loginStatus", "Only the website owner can sign in.");
+        return;
+      }
 
-loadGallery();
-</script>
+      $("loginButton").disabled = true;
+      showStatus("loginStatus", "Sending your secure login link...");
 
+      const { error } = await db.auth.signInWithOtp({
+        email: OWNER_EMAIL,
+        options: {
+          emailRedirectTo: SITE_URL,
+          shouldCreateUser: true
+        }
+      });
+
+      $("loginButton").disabled = false;
+
+      if (error) {
+        showStatus("loginStatus", "Login link could not be sent: " + error.message);
+      } else {
+        showStatus("loginStatus", "Login link sent! Check your email and click the link to sign in.");
+      }
+    });
+
+    async function checkOwnerSession(session) {
+      currentSession = session;
+
+      if (!session) {
+        $("adminPanel").classList.add("hidden");
+        $("logoutButton").classList.add("hidden");
+        return;
+      }
+
+      const email = session.user.email?.toLowerCase();
+      if (email !== OWNER_EMAIL) {
+        await db.auth.signOut();
+        showStatus("loginStatus", "This account is not authorized as the website owner.");
+        return;
+      }
+
+      $("adminPanel").classList.remove("hidden");
+      $("logoutButton").classList.remove("hidden");
+      showStatus("loginStatus", "You are signed in as the website owner.");
+      await loadPending();
+    }
+
+    // Owner approval dashboard
+    async function loadPending() {
+      showStatus("adminStatus", "Loading submissions...");
+      $("pendingList").innerHTML = "";
+
+      const { data, error } = await db
+        .from("gallery_submissions")
+        .select("*")
+        .eq("status", "pending")
+        .order("created_at", { ascending: true });
+
+      if (error) {
+        showStatus("adminStatus", "Unable to load submissions: " + error.message);
+        return;
+      }
+
+      if (!data || !data.length) {
+        showStatus("adminStatus", "No pending submissions.");
+        return;
+      }
+
+      showStatus("adminStatus", data.length + " submission(s) awaiting review.");
+
+      for (const item of data) {
+        const box = document.createElement("div");
+        box.className = "pending-item";
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.title;
+
+        const description = document.createElement("p");
+        description.textContent = item.description || "No description";
+
+        const previewStatus = document.createElement("p");
+        previewStatus.textContent = "Loading preview...";
+
+        const actions = document.createElement("div");
+        const approveButton = document.createElement("button");
+        approveButton.textContent = "Approve";
+        approveButton.addEventListener("click", () => approveImage(item, approveButton));
+
+        const rejectButton = document.createElement("button");
+        rejectButton.textContent = "Reject";
+        rejectButton.addEventListener("click", () => rejectImage(item, rejectButton));
+
+        actions.append(approveButton, rejectButton);
+        box.append(heading, description, previewStatus, actions);
+        $("pendingList").append(box);
+
+        const { data: fileData, error: fileError } = await db.storage
+          .from("gallery-pending")
+          .download(item.storage_path);
+
+        if (fileError) {
+          previewStatus.textContent = "Preview unavailable: " + fileError.message;
+        } else {
+          const img = document.createElement("img");
+          img.src = URL.createObjectURL(fileData);
+          img.alt = item.title;
+          img.onload = () => URL.revokeObjectURL(img.src);
+          box.insertBefore(img, previewStatus);
+          previewStatus.remove();
+        }
+      }
+    }
+
+    async function approveImage(item, button) {
+      if (!currentSession) return;
+
+      button.disabled = true;
+      showStatus("adminStatus", "Approving image...");
+
+      try {
+        const { data: fileData, error: downloadError } = await db.storage
+          .from("gallery-pending")
+          .download(item.storage_path);
+
+        if (downloadError) throw downloadError;
+
+        const filename = safeFilename(item.storage_path.split("/").pop());
+        const publicPath = "approved/" + crypto.randomUUID() + "-" + filename;
+
+        const { error: uploadError } = await db.storage
+          .from("gallery-public")
+          .upload(publicPath, fileData, { upsert: false });
+
+        if (uploadError) throw uploadError;
+
+        const { error: updateError } = await db
+          .from("gallery_submissions")
+          .update({
+            status: "approved",
+            public_path: publicPath,
+            approved_at: new Date().toISOString()
+          })
+          .eq("id", item.id)
+          .eq("status", "pending");
+
+        if (updateError) throw updateError;
+
+        showStatus("adminStatus", "Image approved and published!");
+        await loadPending();
+        await loadGallery();
+      } catch (error) {
+        showStatus("adminStatus", "Approval failed: " + error.message);
+        button.disabled = false;
+      }
+    }
+
+    async function rejectImage(item, button) {
+      if (!currentSession) return;
+      if (!confirm("Reject this image? It will not appear in the public gallery.")) return;
+
+      button.disabled = true;
+
+      const { error } = await db
+        .from("gallery_submissions")
+        .update({ status: "rejected" })
+        .eq("id", item.id)
+        .eq("status", "pending");
+
+      if (error) {
+        showStatus("adminStatus", "Rejection failed: " + error.message);
+        button.disabled = false;
+      } else {
+        showStatus("adminStatus", "Submission rejected.");
+        await loadPending();
+      }
+    }
+
+    $("logoutButton").addEventListener("click", async () => {
+      await db.auth.signOut();
+      showStatus("loginStatus", "You have been logged out.");
+    });
+
+    db.auth.onAuthStateChange((event, session) => {
+      if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "SIGNED_OUT") {
+        setTimeout(() => checkOwnerSession(session), 0);
+      }
+    });
+
+    loadGallery();
+  </script>
 </body>
 </html>
