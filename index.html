@@ -184,7 +184,7 @@
       cursor: pointer;
     }
 
-    .image-card img {
+    .image-card img, .image-card video {
       display: block;
       width: 100%;
       border-radius: 16px;
@@ -192,7 +192,9 @@
       transition: transform .2s, box-shadow .2s;
     }
 
-    .image-card:hover img {
+    .image-card video { background: #1f1720; }
+
+    .image-card:hover img, .image-card:hover video {
       transform: scale(1.015);
       box-shadow: 0 8px 22px rgba(185, 79, 117, .17);
     }
@@ -219,13 +221,14 @@
       border-radius: 16px;
     }
 
-    .pending-item img {
+    .pending-item img, .pending-item video {
       display: block;
-      max-width: 220px;
-      max-height: 220px;
+      max-width: min(100%, 420px);
+      max-height: 320px;
       margin: 12px 0;
       object-fit: contain;
       border-radius: 12px;
+      background: #1f1720;
     }
 
     #logoutButton { background: #815b6b; }
@@ -241,12 +244,14 @@
       background: rgba(55, 25, 38, .94);
     }
 
-    #lightbox img {
+    #lightbox img, #lightbox video {
       max-width: 95%;
       max-height: 90vh;
       object-fit: contain;
       border-radius: 12px;
     }
+
+    #lightbox video { width: min(100%, 1100px); background: #000; }
 
     #lightbox button {
       position: absolute;
@@ -289,17 +294,17 @@
     <section id="uploadSection" class="hidden">
       <h2>Upload a Memory</h2>
       <form id="uploadForm">
-        <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
-        <input id="imageTitle" type="text" maxlength="120" placeholder="Image title" required>
+        <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" required>
+        <input id="imageTitle" type="text" maxlength="120" placeholder="Memory title" required>
         <textarea id="imageDescription" maxlength="500" placeholder="Description (optional)"></textarea>
-        <button id="uploadButton" type="submit">Submit Image</button>
+        <button id="uploadButton" type="submit">Submit Memory</button>
         <div id="uploadStatus" class="status"></div>
       </form>
     </section>
 
     <section id="ownerLoginSection" class="hidden">
       <h2>Owner Login</h2>
-      <p>Sign in with the owner email address to review image submissions.</p>
+      <p>Sign in with the owner email address to review photo and video submissions.</p>
       <form id="loginForm">
         <input id="ownerEmail" type="email" value="symonchristian.work@gmail.com" required>
         <button id="loginButton" type="submit">Send Login Link</button>
@@ -316,15 +321,16 @@
 
     <section id="adminPanel" class="hidden">
       <h2>Approval Dashboard</h2>
-      <p>Review submitted images below. Approving an image makes it publicly visible.</p>
+      <p>Review submitted photos and videos below. Approving a memory makes it publicly visible.</p>
       <div id="adminStatus" class="status"></div>
       <div id="pendingList"></div>
     </section>
   </main>
 
-  <div id="lightbox" aria-label="Enlarged image viewer">
+  <div id="lightbox" aria-label="Enlarged memory viewer">
     <button id="closeLightboxButton" type="button">Close ✕</button>
-    <img id="lightboxImage" alt="Enlarged image">
+    <img id="lightboxImage" alt="Enlarged memory" class="hidden">
+    <video id="lightboxVideo" class="hidden" controls playsinline></video>
   </div>
 
   <script>
@@ -345,7 +351,21 @@
     }
 
     function safeFilename(name) {
-      return name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-100) || "image";
+      return name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-100) || "memory";
+    }
+
+    function isVideo(pathOrType) {
+      return /^video\/|\.(mp4|webm)$/i.test(pathOrType || "");
+    }
+
+    function mediaMimeType(path) {
+      const extension = (path.split(".").pop() || "").toLowerCase();
+      if (extension === "mp4") return "video/mp4";
+      if (extension === "webm") return "video/webm";
+      if (extension === "png") return "image/png";
+      if (extension === "webp") return "image/webp";
+      if (extension === "gif") return "image/gif";
+      return "image/jpeg";
     }
 
     // Header controls: each button controls only its own panel.
@@ -397,42 +417,55 @@
 
         const card = document.createElement("div");
         card.className = "image-card";
-        card.dataset.title = (item.title + " " + (item.description || "")).toLowerCase();
 
-        const img = document.createElement("img");
-        img.src = urlData.publicUrl;
-        img.alt = item.title;
-        img.loading = "lazy";
-        img.addEventListener("click", () => openImage(urlData.publicUrl));
+        let media;
+        if (isVideo(item.public_path)) {
+          media = document.createElement("video");
+          media.src = urlData.publicUrl;
+          media.controls = true;
+          media.playsInline = true;
+          media.preload = "metadata";
+        } else {
+          media = document.createElement("img");
+          media.src = urlData.publicUrl;
+          media.alt = item.title;
+          media.loading = "lazy";
+          media.addEventListener("click", () => openImage(urlData.publicUrl));
+        }
 
         const title = document.createElement("p");
         title.textContent = item.title;
 
-        card.append(img, title);
+        card.append(media, title);
         gallery.append(card);
       });
 
-      filterGallery();
     }
-
-    function filterGallery() {
-      const term = $("search").value.toLowerCase().trim();
-      document.querySelectorAll(".image-card").forEach((card) => {
-        card.style.display = card.dataset.title.includes(term) ? "" : "none";
-      });
-    }
-
-    $("search").addEventListener("input", filterGallery);
 
     // Image viewer
     function openImage(url) {
+      $("lightboxVideo").pause();
+      $("lightboxVideo").removeAttribute("src");
+      $("lightboxVideo").classList.add("hidden");
       $("lightboxImage").src = url;
+      $("lightboxImage").classList.remove("hidden");
+      $("lightbox").style.display = "flex";
+    }
+
+    function openVideo(url) {
+      $("lightboxImage").src = "";
+      $("lightboxImage").classList.add("hidden");
+      $("lightboxVideo").src = url;
+      $("lightboxVideo").classList.remove("hidden");
       $("lightbox").style.display = "flex";
     }
 
     function closeImage() {
       $("lightbox").style.display = "none";
       $("lightboxImage").src = "";
+      $("lightboxVideo").pause();
+      $("lightboxVideo").removeAttribute("src");
+      $("lightboxVideo").classList.add("hidden");
     }
 
     $("closeLightboxButton").addEventListener("click", closeImage);
@@ -451,19 +484,23 @@
 
       if (!file || !title) return;
 
-      if (file.size > 5 * 1024 * 1024) {
-        showStatus("uploadStatus", "Please choose an image smaller than 5 MB.");
+      const maxFileSize = 25 * 1024 * 1024;
+      if (file.size > maxFileSize) {
+        showStatus("uploadStatus", "Please choose a photo or video smaller than 25 MB.");
         return;
       }
 
-      const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+      const allowedTypes = [
+        "image/jpeg", "image/png", "image/webp", "image/gif",
+        "video/mp4", "video/webm"
+      ];
       if (!allowedTypes.includes(file.type)) {
-        showStatus("uploadStatus", "Please upload a JPG, PNG, WebP, or GIF image.");
+        showStatus("uploadStatus", "Please upload JPG, PNG, WebP, GIF, MP4, or WebM.");
         return;
       }
 
       button.disabled = true;
-      showStatus("uploadStatus", "Uploading your image...");
+      showStatus("uploadStatus", "Uploading your memory...");
 
       const path = "pending/" + crypto.randomUUID() + "-" + safeFilename(file.name);
 
@@ -487,7 +524,7 @@
         if (insertError) throw insertError;
 
         $("uploadForm").reset();
-        showStatus("uploadStatus", "Thank you! Your image was submitted for review. It will appear after approval.");
+        showStatus("uploadStatus", "Thank you! Your memory was submitted for review. It will appear after approval.");
       } catch (error) {
         showStatus("uploadStatus", "Submission failed: " + error.message);
       } finally {
@@ -603,11 +640,22 @@
         if (fileError) {
           previewStatus.textContent = "Preview unavailable: " + fileError.message;
         } else {
-          const img = document.createElement("img");
-          img.src = URL.createObjectURL(fileData);
-          img.alt = item.title;
-          img.onload = () => URL.revokeObjectURL(img.src);
-          box.insertBefore(img, previewStatus);
+          const objectUrl = URL.createObjectURL(fileData);
+          let preview;
+          if (isVideo(item.storage_path)) {
+            preview = document.createElement("video");
+            preview.controls = true;
+            preview.playsInline = true;
+            preview.preload = "metadata";
+            preview.src = objectUrl;
+            preview.onloadeddata = () => URL.revokeObjectURL(objectUrl);
+          } else {
+            preview = document.createElement("img");
+            preview.src = objectUrl;
+            preview.alt = item.title;
+            preview.onload = () => URL.revokeObjectURL(objectUrl);
+          }
+          box.insertBefore(preview, previewStatus);
           previewStatus.remove();
         }
       }
@@ -617,7 +665,7 @@
       if (!currentSession) return;
 
       button.disabled = true;
-      showStatus("adminStatus", "Approving image...");
+      showStatus("adminStatus", "Publishing memory...");
 
       try {
         const { data: fileData, error: downloadError } = await db.storage
@@ -631,7 +679,10 @@
 
         const { error: uploadError } = await db.storage
           .from("gallery-public")
-          .upload(publicPath, fileData, { upsert: false });
+          .upload(publicPath, fileData, {
+            contentType: fileData.type || mediaMimeType(item.storage_path),
+            upsert: false
+          });
 
         if (uploadError) throw uploadError;
 
@@ -647,7 +698,7 @@
 
         if (updateError) throw updateError;
 
-        showStatus("adminStatus", "Image approved and published!");
+        showStatus("adminStatus", "Memory approved and published!");
         await loadPending();
         await loadGallery();
       } catch (error) {
@@ -658,7 +709,7 @@
 
     async function rejectImage(item, button) {
       if (!currentSession) return;
-      if (!confirm("Reject this image? It will not appear in the public gallery.")) return;
+      if (!confirm("Reject this memory? It will not appear in the public gallery.")) return;
 
       button.disabled = true;
 
