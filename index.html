@@ -710,21 +710,7 @@ body {
         showStatus("adminStatus", "Memory approved and published!");
         await loadPending();
         // GENTLE FLOATING HEART ANIMATION
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  setInterval(() => {
-    const heart = document.createElement("span");
 
-    heart.className = "floating-heart";
-    heart.textContent = "♡";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (16 + Math.random() * 20) + "px";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => {
-      heart.remove();
-    }, 9000);
-  }, 2500);
 }
         await loadGallery();
       } catch (error) {
@@ -763,7 +749,21 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "SIGNED_OUT") {
         setTimeout(() => checkOwnerSession(session), 0);
       }
-    });
+    });if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(() => {
+    const heart = document.createElement("span");
+
+    heart.className = "floating-heart";
+    heart.textContent = "♡";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (16 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 9000);
+  }, 2500);
 
     loadGallery();
   </script>
