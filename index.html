@@ -670,53 +670,53 @@ body {
       }
     }
 
-    async function approveImage(item, button) {
-      if (!currentSession) return;
+    
+async function approveImage(item, button) {
+  if (!currentSession) return;
 
-      button.disabled = true;
-      showStatus("adminStatus", "Publishing memory...");
+  button.disabled = true;
+  showStatus("adminStatus", "Publishing memory...");
 
-      try {
-        const { data: fileData, error: downloadError } = await db.storage
-          .from("gallery-pending")
-          .download(item.storage_path);
+  try {
+    const { data: fileData, error: downloadError } = await db.storage
+      .from("gallery-pending")
+      .download(item.storage_path);
 
-        if (downloadError) throw downloadError;
+    if (downloadError) throw downloadError;
 
-        const filename = safeFilename(item.storage_path.split("/").pop());
-        const publicPath = "approved/" + crypto.randomUUID() + "-" + filename;
+    const filename = safeFilename(item.storage_path.split("/").pop());
+    const publicPath = "approved/" + crypto.randomUUID() + "-" + filename;
 
-        const { error: uploadError } = await db.storage
-          .from("gallery-public")
-          .upload(publicPath, fileData, {
-            contentType: fileData.type || mediaMimeType(item.storage_path),
-            upsert: false
-          });
+    const { error: uploadError } = await db.storage
+      .from("gallery-public")
+      .upload(publicPath, fileData, {
+        contentType: fileData.type || mediaMimeType(item.storage_path),
+        upsert: false
+      });
 
-        if (uploadError) throw uploadError;
+    if (uploadError) throw uploadError;
 
-        const { error: updateError } = await db
-          .from("gallery_submissions")
-          .update({
-            status: "approved",
-            public_path: publicPath,
-            approved_at: new Date().toISOString()
-          })
-          .eq("id", item.id)
-          .eq("status", "pending");
+    const { error: updateError } = await db
+      .from("gallery_submissions")
+      .update({
+        status: "approved",
+        public_path: publicPath,
+        approved_at: new Date().toISOString()
+      })
+      .eq("id", item.id)
+      .eq("status", "pending");
 
-        if (updateError) throw updateError;
+    if (updateError) throw updateError;
 
-        showStatus("adminStatus", "Memory approved and published!");
-        await loadPending();
-        // GENTLE FLOATING HEART ANIMATION
+    showStatus("adminStatus", "Memory approved and published!");
 
-}
-        await loadGallery();
-      } catch (error) {
-        showStatus("adminStatus", "Approval failed: " + error.message);
-        button.disabled = false;
-      }
+    await loadPending();
+    await loadGallery();
+
+  } catch (error) {
+    showStatus("adminStatus", "Approval failed: " + error.message);
+    button.disabled = false;
+
     }
 
     async function rejectImage(item, button) {
