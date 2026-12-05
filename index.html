@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,116 +19,393 @@
       --border: #f0dce4;
       --shadow: 0 12px 34px rgba(143, 72, 99, .09);
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
-      margin: 0; color: var(--text); background: var(--cream);
+      margin: 0;
+      color: var(--text);
+      background: var(--cream);
       font-family: 'Trebuchet MS', Arial, sans-serif;
       background-image: radial-gradient(#f4dce5 0.7px, transparent 0.7px);
       background-size: 22px 22px;
     }
+
     header {
-      position: sticky; top: 0; z-index: 10; padding: 15px 4%;
-      background: rgba(255,250,248,.94); backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 15px 4%;
+      background: rgba(255,250,248,.94);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       box-shadow: 0 5px 22px rgba(143,72,99,.06);
     }
-    .header-inner { max-width: 1500px; margin: 0 auto; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-    header h1 { margin:0; color:var(--deep-pink); font: normal 30px Georgia,serif; letter-spacing:-.8px; white-space:nowrap; }
-    header h1::before { content:'✿ '; color:var(--pink); }
-    .header-actions { display:flex; align-items:center; gap:10px; }
-    input,textarea,button { font:inherit; }
-    input,textarea { width:100%; margin:6px 0; padding:12px 15px; color:var(--text); background:#fff; border:1px solid var(--border); border-radius:14px; outline:none; transition:border .2s,box-shadow .2s; }
-    input:focus,textarea:focus { border-color:var(--pink); box-shadow:0 0 0 4px rgba(233,107,154,.12); }
-    input[type=file] { background:var(--pale); }
-    textarea { min-height:70px; resize:vertical; }
-    button { margin:4px 0; padding:11px 18px; color:#fff; background:var(--pink); border:0; border-radius:28px; font-weight:bold; cursor:pointer; white-space:nowrap; box-shadow:0 5px 14px rgba(233,107,154,.2); transition:transform .2s,background .2s,box-shadow .2s; }
-    button:hover { background:var(--deep-pink); transform:translateY(-2px); box-shadow:0 8px 18px rgba(169,71,112,.2); }
-    button:disabled { opacity:.55; cursor:not-allowed; }
-    #toggleUploadButton { background:var(--deep-pink); }
-    #toggleOwnerButton { color:var(--deep-pink); background:#fff; border:1px solid var(--border); box-shadow:none; }
-    #toggleOwnerButton:hover { background:var(--blush); }
-    main { max-width:1500px; margin:0 auto; padding:30px 4% 60px; }
-    .welcome {
-      position:relative; overflow:hidden; margin:8px 0 28px; padding:42px 44px;
-      border:1px solid #f0d4df; border-radius:28px;
-      background:linear-gradient(120deg,#f9e5ec 0%,#fff4f5 55%,#f7e8e1 100%);
-      box-shadow:var(--shadow);
+
+    .header-inner {
+      max-width: 1500px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
-    .welcome::after { content:'♡'; position:absolute; right:7%; top:2px; color:rgba(169,71,112,.12); font:170px Georgia,serif; transform:rotate(12deg); }
-    .welcome .eyebrow { margin:0 0 10px; color:var(--deep-pink); font-size:11px; font-weight:bold; letter-spacing:2.6px; text-transform:uppercase; }
-    .welcome h2 { position:relative; z-index:1; max-width:650px; margin:0; color:#743d55; font:normal clamp(30px,4vw,46px)/1.12 Georgia,serif; letter-spacing:-1px; }
-    .welcome p { position:relative; z-index:1; max-width:570px; margin:14px 0 0; color:#876878; font-size:15px; line-height:1.75; }
-    section { margin:0 auto 22px; padding:22px; background:rgba(255,255,255,.94); border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow); }
-    section h2 { margin:0 0 14px; color:var(--deep-pink); font:normal 25px Georgia,serif; }
-    section p { color:var(--muted); line-height:1.6; }
-    .hidden { display:none !important; }
-    #uploadSection,#ownerLoginSection { width:min(100%,430px); padding:20px; background:linear-gradient(145deg,#fff8fa,#fff); }
-    #uploadSection h2,#ownerLoginSection h2 { font-size:22px; }
-    #uploadForm input,#uploadForm textarea,#loginForm input { padding:10px 12px; font-size:13px; }
-    #uploadForm button,#loginForm button { width:100%; padding:11px 14px; font-size:13px; }
-    #gallerySection { width:100%; margin-top:12px; padding:26px; }
-    #gallerySection h2 { display:flex; align-items:center; gap:12px; }
-    #gallerySection h2::after { content:''; height:1px; flex:1; background:var(--border); }
-    #gallery { columns:5 190px; column-gap:18px; }
-    .image-card { position:relative; break-inside:avoid; margin:0 0 20px; padding:7px; background:#fff; border:1px solid #f3e6eb; border-radius:19px; cursor:pointer; box-shadow:0 4px 14px rgba(80,40,55,.055); transition:transform .22s,box-shadow .22s; }
-    .image-card:hover { transform:translateY(-4px); box-shadow:0 13px 28px rgba(143,72,99,.14); }
-    .image-card img,.image-card video { display:block; width:100%; border-radius:13px; }
-    .image-card video { background:#211820; }
-    .image-card p { margin:10px 7px 7px; color:var(--text); font: bold 14px Georgia,serif; }
-    .status { margin:10px 0; color:var(--deep-pink); font-size:13px; white-space:pre-wrap; }
-    .pending-item { margin:14px 0; padding:17px; background:var(--pale); border:1px solid var(--border); border-radius:18px; }
-    .pending-item img,.pending-item video { display:block; max-width:min(100%,420px); max-height:320px; margin:12px 0; object-fit:contain; border-radius:13px; background:#1f1720; }
-    #logoutButton { background:#815b6b; }
-    #lightbox { position:fixed; inset:0; z-index:30; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(55,25,38,.95); }
-    #lightbox img,#lightbox video { max-width:95%; max-height:90vh; object-fit:contain; border-radius:12px; }
-    #lightbox video { width:min(100%,1100px); background:#000; }
-    #lightbox button { position:absolute; top:15px; right:15px; }
-    
-/* Floating hearts animation */
-.floating-heart {
-  position: fixed;
-  bottom: -40px;
-  z-index: 50;
-  color: #e96b9a;
-  pointer-events: none;
-  opacity: 0;
-  animation: floatHeart 9s linear forwards;
-  text-shadow: 0 2px 8px rgba(233, 107, 154, 0.25);
-}
 
-@keyframes floatHeart {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.8;
-  }
-  85% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateY(-110vh) rotate(35deg);
-    opacity: 0;
-  }
-}
+    header h1 {
+      margin: 0;
+      color: var(--deep-pink);
+      font: normal 30px Georgia,serif;
+      letter-spacing: -.8px;
+      white-space: nowrap;
+    }
 
-    @media(max-width:1000px) { #gallery { columns:4 160px; } }
+    header h1::before {
+      content: '✿ ';
+      color: var(--pink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input,textarea,button { font: inherit; }
+
+    input,textarea {
+      width: 100%;
+      margin: 6px 0;
+      padding: 12px 15px;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      outline: none;
+      transition: border .2s,box-shadow .2s;
+    }
+
+    input:focus,textarea:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 4px rgba(233,107,154,.12);
+    }
+
+    input[type=file] { background: var(--pale); }
+    textarea { min-height: 70px; resize: vertical; }
+
+    button {
+      margin: 4px 0;
+      padding: 11px 18px;
+      color: #fff;
+      background: var(--pink);
+      border: 0;
+      border-radius: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 5px 14px rgba(233,107,154,.2);
+      transition: transform .2s,background .2s,box-shadow .2s;
+    }
+
+    button:hover {
+      background: var(--deep-pink);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(169,71,112,.2);
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    #toggleUploadButton { background: var(--deep-pink); }
+
+    #toggleOwnerButton {
+      color: var(--deep-pink);
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    #toggleOwnerButton:hover { background: var(--blush); }
+
+    main {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 30px 4% 60px;
+    }
+
+    .welcome {
+      position: relative;
+      overflow: hidden;
+      margin: 8px 0 28px;
+      padding: 42px 44px;
+      border: 1px solid #f0d4df;
+      border-radius: 28px;
+      background: linear-gradient(120deg,#f9e5ec 0%,#fff4f5 55%,#f7e8e1 100%);
+      box-shadow: var(--shadow);
+    }
+
+    .welcome::after {
+      content: '♡';
+      position: absolute;
+      right: 7%;
+      top: 2px;
+      color: rgba(169,71,112,.12);
+      font: 170px Georgia,serif;
+      transform: rotate(12deg);
+    }
+
+    .welcome .eyebrow {
+      margin: 0 0 10px;
+      color: var(--deep-pink);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+    }
+
+    .welcome h2 {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      margin: 0;
+      color: #743d55;
+      font: normal clamp(30px,4vw,46px)/1.12 Georgia,serif;
+      letter-spacing: -1px;
+    }
+
+    .welcome p {
+      position: relative;
+      z-index: 1;
+      max-width: 570px;
+      margin: 14px 0 0;
+      color: #876878;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    section {
+      margin: 0 auto 22px;
+      padding: 22px;
+      background: rgba(255,255,255,.94);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    section h2 {
+      margin: 0 0 14px;
+      color: var(--deep-pink);
+      font: normal 25px Georgia,serif;
+    }
+
+    section p { color: var(--muted); line-height: 1.6; }
+
+    .hidden { display: none !important; }
+
+    #uploadSection,#ownerLoginSection {
+      width: min(100%,430px);
+      padding: 20px;
+      background: linear-gradient(145deg,#fff8fa,#fff);
+    }
+
+    #uploadSection h2,#ownerLoginSection h2 { font-size: 22px; }
+
+    #uploadForm input,#uploadForm textarea,#loginForm input {
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    #uploadForm button,#loginForm button {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 13px;
+    }
+
+    #gallerySection {
+      width: 100%;
+      margin-top: 12px;
+      padding: 26px;
+    }
+
+    #gallerySection h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #gallerySection h2::after {
+      content: '';
+      height: 1px;
+      flex: 1;
+      background: var(--border);
+    }
+
+    #gallery {
+      columns: 5 190px;
+      column-gap: 18px;
+    }
+
+    .image-card {
+      position: relative;
+      break-inside: avoid;
+      margin: 0 0 20px;
+      padding: 7px;
+      background: #fff;
+      border: 1px solid #f3e6eb;
+      border-radius: 19px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(80,40,55,.055);
+      transition: transform .22s,box-shadow .22s;
+    }
+
+    .image-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 13px 28px rgba(143,72,99,.14);
+    }
+
+    .image-card img,.image-card video {
+      display: block;
+      width: 100%;
+      border-radius: 13px;
+    }
+
+    .image-card video { background: #211820; }
+
+    .image-card p {
+      margin: 10px 7px 7px;
+      color: var(--text);
+      font: bold 14px Georgia,serif;
+    }
+
+    .status {
+      margin: 10px 0;
+      color: var(--deep-pink);
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+
+    .pending-item {
+      margin: 14px 0;
+      padding: 17px;
+      background: var(--pale);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .pending-item img,.pending-item video {
+      display: block;
+      max-width: min(100%,420px);
+      max-height: 320px;
+      margin: 12px 0;
+      object-fit: contain;
+      border-radius: 13px;
+      background: #1f1720;
+    }
+
+    #logoutButton { background: #815b6b; }
+
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(55,25,38,.95);
+    }
+
+    #lightbox img,#lightbox video {
+      max-width: 95%;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    #lightbox video {
+      width: min(100%,1100px);
+      background: #000;
+    }
+
+    #lightbox button {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+    }
+
+    /* Floating hearts animation */
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      z-index: 50;
+      color: #e96b9a;
+      pointer-events: none;
+      opacity: 0;
+      animation: floatHeart 9s linear forwards;
+      text-shadow: 0 2px 8px rgba(233,107,154,.25);
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: .8; }
+      85% { opacity: .7; }
+      100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+      }
+    }
+
+    @media(max-width:1000px) {
+      #gallery { columns: 4 160px; }
+    }
+
     @media(max-width:700px) {
-      .header-inner { align-items:flex-start; flex-direction:column; gap:10px; }
-      header h1 { font-size:27px; }
-      .header-actions { width:100%; }
-      #toggleUploadButton,#toggleOwnerButton { flex:1; font-size:12px; padding:10px 12px; }
-      main { padding:18px 4% 40px; }
-      .welcome { padding:30px 24px; border-radius:22px; }
-      .welcome::after { right:-10px; top:28px; font-size:115px; }
-      .welcome p { font-size:14px; }
-      section { padding:17px; }
-      #gallerySection { padding:18px 13px; }
-      #gallery { columns:2 125px; column-gap:11px; }
-      .image-card { margin-bottom:12px; padding:5px; border-radius:15px; }
-      .image-card img,.image-card video { border-radius:11px; }
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      header h1 { font-size: 27px; }
+      .header-actions { width: 100%; }
+
+      #toggleUploadButton,#toggleOwnerButton {
+        flex: 1;
+        font-size: 12px;
+        padding: 10px 12px;
+      }
+
+      main { padding: 18px 4% 40px; }
+
+      .welcome {
+        padding: 30px 24px;
+        border-radius: 22px;
+      }
+
+      .welcome::after {
+        right: -10px;
+        top: 28px;
+        font-size: 115px;
+      }
+
+      .welcome p { font-size: 14px; }
+      section { padding: 17px; }
+
+      #gallerySection { padding: 18px 13px; }
+      #gallery { columns: 2 125px; column-gap: 11px; }
+
+      .image-card {
+        margin-bottom: 12px;
+        padding: 5px;
+        border-radius: 15px;
+      }
+
+      .image-card img,.image-card video { border-radius: 11px; }
     }
   </style>
 </head>
@@ -137,7 +415,6 @@
     <div class="header-inner">
       <h1>Memories &amp; More</h1>
       <div class="header-actions">
-    
         <button id="toggleUploadButton" type="button">+ Upload a Memory</button>
         <button id="toggleOwnerButton" type="button">Owner Login</button>
       </div>
@@ -150,6 +427,7 @@
       <h2>Every memory has a place to call home.</h2>
       <p>Little moments, big milestones, and everything in between. Take a look around and enjoy the memories shared here.</p>
     </div>
+
     <section id="uploadSection" class="hidden">
       <h2>Upload a Memory</h2>
       <form id="uploadForm">
@@ -227,19 +505,25 @@
       return "image/jpeg";
     }
 
-    // Header controls: each button controls only its own panel.
+    // Header controls
     $("toggleUploadButton").addEventListener("click", () => {
       const panel = $("uploadSection");
       const isNowHidden = panel.classList.toggle("hidden");
       $("toggleUploadButton").textContent = isNowHidden ? "+ Upload a Memory" : "Close Upload";
-      if (!isNowHidden) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (!isNowHidden) {
+        panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
     });
 
     $("toggleOwnerButton").addEventListener("click", () => {
       const panel = $("ownerLoginSection");
       const isNowHidden = panel.classList.toggle("hidden");
       $("toggleOwnerButton").textContent = isNowHidden ? "Owner Login" : "Close Login";
-      if (!isNowHidden) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      if (!isNowHidden) {
+        panel.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
     });
 
     // Public gallery
@@ -278,12 +562,16 @@
         card.className = "image-card";
 
         let media;
+
         if (isVideo(item.public_path)) {
           media = document.createElement("video");
           media.src = urlData.publicUrl;
           media.controls = true;
           media.playsInline = true;
           media.preload = "metadata";
+          media.addEventListener("click", (event) => {
+            event.stopPropagation();
+          });
         } else {
           media = document.createElement("img");
           media.src = urlData.publicUrl;
@@ -298,7 +586,6 @@
         card.append(media, title);
         gallery.append(card);
       });
-
     }
 
     // Image viewer
@@ -328,6 +615,7 @@
     }
 
     $("closeLightboxButton").addEventListener("click", closeImage);
+
     $("lightbox").addEventListener("click", (event) => {
       if (event.target.id === "lightbox") closeImage();
     });
@@ -344,6 +632,7 @@
       if (!file || !title) return;
 
       const maxFileSize = 25 * 1024 * 1024;
+
       if (file.size > maxFileSize) {
         showStatus("uploadStatus", "Please choose a photo or video smaller than 25 MB.");
         return;
@@ -353,6 +642,7 @@
         "image/jpeg", "image/png", "image/webp", "image/gif",
         "video/mp4", "video/webm"
       ];
+
       if (!allowedTypes.includes(file.type)) {
         showStatus("uploadStatus", "Please upload JPG, PNG, WebP, GIF, MP4, or WebM.");
         return;
@@ -383,7 +673,12 @@
         if (insertError) throw insertError;
 
         $("uploadForm").reset();
-        showStatus("uploadStatus", "Thank you! Your memory was submitted for review. It will appear after approval.");
+
+        showStatus(
+          "uploadStatus",
+          "Thank you! Your memory was submitted for review. It will appear after approval."
+        );
+
       } catch (error) {
         showStatus("uploadStatus", "Submission failed: " + error.message);
       } finally {
@@ -396,6 +691,7 @@
       event.preventDefault();
 
       const email = $("ownerEmail").value.trim().toLowerCase();
+
       if (email !== OWNER_EMAIL) {
         showStatus("loginStatus", "Only the website owner can sign in.");
         return;
@@ -431,6 +727,7 @@
       }
 
       const email = session.user.email?.toLowerCase();
+
       if (email !== OWNER_EMAIL) {
         await db.auth.signOut();
         showStatus("loginStatus", "This account is not authorized as the website owner.");
@@ -440,6 +737,7 @@
       $("adminPanel").classList.remove("hidden");
       $("logoutButton").classList.remove("hidden");
       showStatus("loginStatus", "You are signed in as the website owner.");
+
       await loadPending();
     }
 
@@ -480,6 +778,7 @@
         previewStatus.textContent = "Loading preview...";
 
         const actions = document.createElement("div");
+
         const approveButton = document.createElement("button");
         approveButton.textContent = "Approve";
         approveButton.addEventListener("click", () => approveImage(item, approveButton));
@@ -501,6 +800,7 @@
         } else {
           const objectUrl = URL.createObjectURL(fileData);
           let preview;
+
           if (isVideo(item.storage_path)) {
             preview = document.createElement("video");
             preview.controls = true;
@@ -514,6 +814,7 @@
             preview.alt = item.title;
             preview.onload = () => URL.revokeObjectURL(objectUrl);
           }
+
           box.insertBefore(preview, previewStatus);
           previewStatus.remove();
         }
@@ -558,24 +859,10 @@
         if (updateError) throw updateError;
 
         showStatus("adminStatus", "Memory approved and published!");
+
         await loadPending();
-        await // Gentle floating hearts
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  setInterval(() => {
-    const heart = document.createElement("span");
+        await loadGallery();
 
-    heart.className = "floating-heart";
-    heart.textContent = "♡";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (16 + Math.random() * 20) + "px";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => heart.remove(), 9000);
-  }, 1500);
-}
-
-loadGallery();
       } catch (error) {
         showStatus("adminStatus", "Approval failed: " + error.message);
         button.disabled = false;
@@ -584,6 +871,7 @@ loadGallery();
 
     async function rejectImage(item, button) {
       if (!currentSession) return;
+
       if (!confirm("Reject this memory? It will not appear in the public gallery.")) return;
 
       button.disabled = true;
@@ -609,11 +897,32 @@ loadGallery();
     });
 
     db.auth.onAuthStateChange((event, session) => {
-      if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "SIGNED_OUT") {
+      if (
+        event === "INITIAL_SESSION" ||
+        event === "SIGNED_IN" ||
+        event === "SIGNED_OUT"
+      ) {
         setTimeout(() => checkOwnerSession(session), 0);
       }
     });
 
+    // Floating hearts: placed here, outside all other functions
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInterval(() => {
+        const heart = document.createElement("span");
+
+        heart.className = "floating-heart";
+        heart.textContent = "♡";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (16 + Math.random() * 20) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 9000);
+      }, 1500);
+    }
+
+    // Load the public gallery when the page opens
     loadGallery();
   </script>
 </body>
