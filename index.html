@@ -83,6 +83,36 @@
     #lightbox img,#lightbox video { max-width:95%; max-height:90vh; object-fit:contain; border-radius:12px; }
     #lightbox video { width:min(100%,1100px); background:#000; }
     #lightbox button { position:absolute; top:15px; right:15px; }
+    
+/* Floating hearts animation */
+.floating-heart {
+  position: fixed;
+  bottom: -40px;
+  z-index: 50;
+  color: #e96b9a;
+  pointer-events: none;
+  opacity: 0;
+  animation: floatHeart 9s linear forwards;
+  text-shadow: 0 2px 8px rgba(233, 107, 154, 0.25);
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
     @media(max-width:1000px) { #gallery { columns:4 160px; } }
     @media(max-width:700px) {
       .header-inner { align-items:flex-start; flex-direction:column; gap:10px; }
@@ -529,7 +559,23 @@
 
         showStatus("adminStatus", "Memory approved and published!");
         await loadPending();
-        await loadGallery();
+        await // Gentle floating hearts
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(() => {
+    const heart = document.createElement("span");
+
+    heart.className = "floating-heart";
+    heart.textContent = "♡";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (16 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+  }, 1500);
+}
+
+loadGallery();
       } catch (error) {
         showStatus("adminStatus", "Approval failed: " + error.message);
         button.disabled = false;
