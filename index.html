@@ -543,9 +543,10 @@ header h1 {
 <header>
   <h1>Memories &amp; More</h1>
   <div class="header-actions">
-    <input id="search" type="search" placeholder="Search images...">
-    <button id="toggleUploadButton" type="button">+ Upload a Memory</button>
-  </div>
+  <input id="search" type="search" placeholder="Search images...">
+  <button id="toggleUploadButton" type="button">+ Upload a Memory</button>
+  <button id="toggleOwnerButton" type="button">Owner Login</button>
+</div>
 </header>
 
 <main>
@@ -567,14 +568,15 @@ header h1 {
   <div id="galleryStatus" class="status">Loading images...</div>
 </section>
 
-<h2>Owner Login</h2>
-<p>Sign in with the owner email address to review image submissions.</p>
-<form id="loginForm">
-<input id="ownerEmail" type="email" value="symonchristian.work@gmail.com" required>
-<button id="loginButton" type="submit">Send Login Link</button>
-</form>
-<div id="loginStatus" class="status"></div>
-<button id="logoutButton" class="hidden" type="button">Log Out</button>
+<section id="ownerLoginSection" class="hidden">
+  <h2>Owner Login</h2>
+  <p>Sign in with the owner email address to review image submissions.</p>
+  <form id="loginForm">
+    <input id="ownerEmail" type="email" value="symonchristian.work@gmail.com" required>
+    <button id="loginButton" type="submit">Send Login Link</button>
+  </form>
+  <div id="loginStatus" class="status"></div>
+  <button id="logoutButton" class="hidden" type="button">Log Out</button>
 </section>
 
 <section id="adminPanel" class="hidden">
