@@ -2,114 +2,443 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Image Gallery</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f7f7f7;
-      color: #222;
-    }
-    header {
-      padding: 22px;
-      background: white;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 2;
-    }
-    h1 { margin: 0; font-size: 23px; }
-    .search {
-      padding: 12px;
-      border: 0;
-      border-radius: 25px;
-      background: #eee;
-      width: min(45%, 350px);
-    }
-    main { padding: 20px; }
-    #gallery {
-      columns: 4 180px;
-      column-gap: 15px;
-    }
-    .photo {
-      width: 100%;
-      margin-bottom: 15px;
-      border-radius: 14px;
-      cursor: pointer;
-      break-inside: avoid;
-    }
-    .photo img {
-      width: 100%;
-      display: block;
-      border-radius: 14px;
-    }
-    #viewer {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #000d;
-      z-index: 5;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-    #viewer img {
-      max-width: 95%;
-      max-height: 90vh;
-      object-fit: contain;
-    }
-    #viewer button {
-      position: absolute;
-      top: 20px;
-      right: 25px;
-      font-size: 30px;
-      color: white;
-      background: none;
-      border: 0;
-      cursor: pointer;
-    }
-    @media(max-width: 600px) {
-      header { gap: 10px; flex-wrap: wrap; }
-      .search { width: 100%; }
-      #gallery { columns: 2 130px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Image Gallery</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f7f7;color:#222}
+header{padding:22px 5%;background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #00000010}
+header h1{margin:0 0 15px;font-size:27px}
+input,textarea,button{font:inherit}
+input,textarea{padding:12px;border:1px solid #ddd;border-radius:9px;width:100%;margin:7px 0}
+textarea{min-height:85px;resize:vertical}
+button{padding:11px 17px;border:0;border-radius:20px;background:#222;color:white;cursor:pointer;margin:5px 3px}
+button:hover{opacity:.85}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1250px;margin:auto;padding:25px 5%}
+section{background:white;padding:20px;border-radius:14px;margin-bottom:22px}
+h2{margin-top:0}
+.gallery{columns:4 220px;column-gap:15px}
+.image-card{break-inside:avoid;margin-bottom:15px;cursor:pointer}
+.image-card img{width:100%;display:block;border-radius:12px}
+.image-card p{margin:7px 3px;font-weight:bold}
+.hidden{display:none!important}
+.status{font-size:14px;margin:10px 0;white-space:pre-wrap}
+.pending-item{border:1px solid #ddd;border-radius:12px;padding:12px;margin:12px 0}
+.pending-item img{max-width:220px;max-height:220px;object-fit:contain;display:block;margin:10px 0}
+#lightbox{position:fixed;inset:0;background:#000e;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}
+#lightbox img{max-width:95%;max-height:90vh;object-fit:contain}
+#lightbox button{position:absolute;top:15px;right:15px}
+@media(max-width:600px){.gallery{columns:2 140px}header h1{font-size:23px}}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>My Image Gallery</h1>
-    <input class="search" id="search" placeholder="Search images...">
-  </header>
-  <main>
-    <div id="gallery"></div>
-  </main>
-  <div id="viewer">
-    <button onclick="closeViewer()">×</button>
-    <img id="largeImage" alt="Enlarged gallery image">
-  </div>
-  <script>
-    const gallery = document.getElementById("gallery");
-    document.getElementById("search").addEventListener("input", e => {
-      document.querySelectorAll(".photo").forEach(photo => {
-        photo.style.display = photo.dataset.title.includes(
-          e.target.value.toLowerCase()
-        ) ? "" : "none";
+
+<header>
+<h1>My Image Gallery</h1>
+<input id="search" type="search" placeholder="Search images...">
+</header>
+
+<main>
+
+<section>
+<h2>Share an Image</h2>
+<p>Have an image you'd like to share? Submit it here. Images are reviewed before appearing in the public gallery.</p>
+
+<form id="uploadForm">
+<input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
+<input id="imageTitle" type="text" maxlength="120" placeholder="Image title" required>
+<textarea id="imageDescription" maxlength="500" placeholder="Description (optional)"></textarea>
+<button id="uploadButton" type="submit">Submit Image</button>
+</form>
+<div id="uploadStatus" class="status"></div>
+</section>
+
+<section>
+<h2>Gallery</h2>
+<div id="gallery" class="gallery"></div>
+<div id="galleryStatus" class="status">Loading images...</div>
+</section>
+
+<section>
+<h2>Owner Login</h2>
+<p>Sign in with the owner email address to review image submissions.</p>
+<form id="loginForm">
+<input id="ownerEmail" type="email" value="symonchristian.work@gmail.com" required>
+<button id="loginButton" type="submit">Send Login Link</button>
+</form>
+<div id="loginStatus" class="status"></div>
+<button id="logoutButton" class="hidden" type="button">Log Out</button>
+</section>
+
+<section id="adminPanel" class="hidden">
+<h2>Approval Dashboard</h2>
+<p>Review submitted images below. Approving an image makes it publicly visible.</p>
+<div id="adminStatus" class="status"></div>
+<div id="pendingList"></div>
+</section>
+
+</main>
+
+<div id="lightbox">
+<button type="button" onclick="closeImage()">Close ✕</button>
+<img id="lightboxImage" alt="Enlarged image">
+</div>
+
+<script>
+const SUPABASE_URL = "https://yhadeycxgtvcyqclrqkm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_AYXCd2XLkMcxYd4H3cWYvw_3K-KurtZ";
+const OWNER_EMAIL = "symonchristian.work@gmail.com";
+const SITE_URL = "https://symonchristianwork-code.github.io/my-image-gallery/";
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentSession = null;
+let galleryImages = [];
+
+const $ = id => document.getElementById(id);
+
+function showStatus(id,message){
+  $(id).textContent = message;
+}
+
+function safeFilename(name){
+  return name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100) || "image";
+}
+
+async function loadGallery(){
+  const gallery = $("gallery");
+  gallery.innerHTML = "";
+  showStatus("galleryStatus","Loading images...");
+
+  const {data,error} = await db
+    .from("gallery_submissions")
+    .select("id,title,description,public_path,created_at")
+    .eq("status","approved")
+    .not("public_path","is",null)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    showStatus("galleryStatus","Unable to load images: "+error.message);
+    return;
+  }
+
+  galleryImages = data || [];
+
+  if(!galleryImages.length){
+    showStatus("galleryStatus","No approved images yet. Be the first to submit one!");
+    return;
+  }
+
+  showStatus("galleryStatus","");
+
+  galleryImages.forEach(item=>{
+    const {data:urlData} = db.storage
+      .from("gallery-public")
+      .getPublicUrl(item.public_path);
+
+    const card = document.createElement("div");
+    card.className = "image-card";
+    card.dataset.title = (item.title+" "+(item.description||"")).toLowerCase();
+
+    const img = document.createElement("img");
+    img.src = urlData.publicUrl;
+    img.alt = item.title;
+    img.loading = "lazy";
+    img.addEventListener("click",()=>openImage(urlData.publicUrl));
+
+    const title = document.createElement("p");
+    title.textContent = item.title;
+
+    card.append(img,title);
+    gallery.append(card);
+  });
+
+  filterGallery();
+}
+
+function filterGallery(){
+  const term = $("search").value.toLowerCase().trim();
+  document.querySelectorAll(".image-card").forEach(card=>{
+    card.style.display = card.dataset.title.includes(term) ? "" : "none";
+  });
+}
+
+$("search").addEventListener("input",filterGallery);
+
+function openImage(url){
+  $("lightboxImage").src = url;
+  $("lightbox").style.display = "flex";
+}
+
+function closeImage(){
+  $("lightbox").style.display = "none";
+  $("lightboxImage").src = "";
+}
+
+$("lightbox").addEventListener("click",event=>{
+  if(event.target.id==="lightbox") closeImage();
+});
+
+$("uploadForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const file = $("imageFile").files[0];
+  const title = $("imageTitle").value.trim();
+  const description = $("imageDescription").value.trim();
+  const button = $("uploadButton");
+
+  if(!file || !title) return;
+
+  if(file.size > 5*1024*1024){
+    showStatus("uploadStatus","Please choose an image smaller than 5 MB.");
+    return;
+  }
+
+  const allowed = ["image/jpeg","image/png","image/webp","image/gif"];
+  if(!allowed.includes(file.type)){
+    showStatus("uploadStatus","Please upload a JPG, PNG, WebP, or GIF image.");
+    return;
+  }
+
+  button.disabled = true;
+  showStatus("uploadStatus","Uploading your image...");
+
+  const path = "pending/"+crypto.randomUUID()+"-"+safeFilename(file.name);
+
+  try{
+    const {error:uploadError} = await db.storage
+      .from("gallery-pending")
+      .upload(path,file,{contentType:file.type,upsert:false});
+
+    if(uploadError) throw uploadError;
+
+    const {error:insertError} = await db
+      .from("gallery_submissions")
+      .insert({
+        title,
+        description,
+        storage_path:path,
+        public_path:null,
+        status:"pending"
       });
-    });
 
-    function showImage(src) {
-      document.getElementById("largeImage").src = src;
-      document.getElementById("viewer").style.display = "flex";
-    }
+    if(insertError) throw insertError;
 
-    function closeViewer() {
-      document.getElementById("viewer").style.display = "none";
+    $("uploadForm").reset();
+    showStatus("uploadStatus","Thank you! Your image was submitted for review. It will appear after approval.");
+
+  }catch(error){
+    showStatus("uploadStatus","Submission failed: "+error.message);
+  }finally{
+    button.disabled = false;
+  }
+});
+
+$("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const email = $("ownerEmail").value.trim().toLowerCase();
+
+  if(email !== OWNER_EMAIL){
+    showStatus("loginStatus","Only the website owner can sign in.");
+    return;
+  }
+
+  $("loginButton").disabled = true;
+  showStatus("loginStatus","Sending your secure login link...");
+
+  const {error} = await db.auth.signInWithOtp({
+    email:OWNER_EMAIL,
+    options:{
+      emailRedirectTo:SITE_URL,
+      shouldCreateUser:true
     }
-  </script>
+  });
+
+  $("loginButton").disabled = false;
+
+  if(error){
+    showStatus("loginStatus","Login link could not be sent: "+error.message);
+  }else{
+    showStatus("loginStatus","Login link sent! Check your email and click the link to sign in.");
+  }
+});
+
+async function checkOwnerSession(session){
+  currentSession = session;
+
+  if(!session){
+    $("adminPanel").classList.add("hidden");
+    $("logoutButton").classList.add("hidden");
+    return;
+  }
+
+  const email = session.user.email?.toLowerCase();
+
+  if(email !== OWNER_EMAIL){
+    await db.auth.signOut();
+    showStatus("loginStatus","This account is not authorized as the website owner.");
+    return;
+  }
+
+  $("adminPanel").classList.remove("hidden");
+  $("logoutButton").classList.remove("hidden");
+  showStatus("loginStatus","You are signed in as the website owner.");
+  await loadPending();
+}
+
+async function loadPending(){
+  showStatus("adminStatus","Loading submissions...");
+  $("pendingList").innerHTML = "";
+
+  const {data,error} = await db
+    .from("gallery_submissions")
+    .select("*")
+    .eq("status","pending")
+    .order("created_at",{ascending:true});
+
+  if(error){
+    showStatus("adminStatus","Unable to load submissions: "+error.message);
+    return;
+  }
+
+  if(!data || !data.length){
+    showStatus("adminStatus","No pending submissions.");
+    return;
+  }
+
+  showStatus("adminStatus",data.length+" submission(s) awaiting review.");
+
+  for(const item of data){
+    const box = document.createElement("div");
+    box.className = "pending-item";
+
+    const heading = document.createElement("h3");
+    heading.textContent = item.title;
+
+    const description = document.createElement("p");
+    description.textContent = item.description || "No description";
+
+    const previewStatus = document.createElement("p");
+    previewStatus.textContent = "Loading preview...";
+
+    const actions = document.createElement("div");
+
+    const approveButton = document.createElement("button");
+    approveButton.textContent = "Approve";
+    approveButton.addEventListener("click",()=>approveImage(item,approveButton));
+
+    const rejectButton = document.createElement("button");
+    rejectButton.textContent = "Reject";
+    rejectButton.addEventListener("click",()=>rejectImage(item,rejectButton));
+
+    actions.append(approveButton,rejectButton);
+    box.append(heading,description,previewStatus,actions);
+    $("pendingList").append(box);
+
+    const {data:fileData,error:fileError} = await db.storage
+      .from("gallery-pending")
+      .download(item.storage_path);
+
+    if(fileError){
+      previewStatus.textContent = "Preview unavailable: "+fileError.message;
+    }else{
+      const img = document.createElement("img");
+      img.src = URL.createObjectURL(fileData);
+      img.alt = item.title;
+      img.onload = ()=>URL.revokeObjectURL(img.src);
+      previewStatus.textContent = "";
+      box.insertBefore(img,previewStatus);
+      previewStatus.remove();
+    }
+  }
+}
+
+async function approveImage(item,button){
+  if(!currentSession) return;
+
+  button.disabled = true;
+  showStatus("adminStatus","Approving image...");
+
+  try{
+    const {data:fileData,error:downloadError} = await db.storage
+      .from("gallery-pending")
+      .download(item.storage_path);
+
+    if(downloadError) throw downloadError;
+
+    const filename = safeFilename(item.storage_path.split("/").pop());
+    const publicPath = "approved/"+crypto.randomUUID()+"-"+filename;
+
+    const {error:uploadError} = await db.storage
+      .from("gallery-public")
+      .upload(publicPath,fileData,{upsert:false});
+
+    if(uploadError) throw uploadError;
+
+    const {error:updateError} = await db
+      .from("gallery_submissions")
+      .update({
+        status:"approved",
+        public_path:publicPath,
+        approved_at:new Date().toISOString()
+      })
+      .eq("id",item.id)
+      .eq("status","pending");
+
+    if(updateError) throw updateError;
+
+    showStatus("adminStatus","Image approved and published!");
+    await loadPending();
+    await loadGallery();
+
+  }catch(error){
+    showStatus("adminStatus","Approval failed: "+error.message);
+    button.disabled = false;
+  }
+}
+
+async function rejectImage(item,button){
+  if(!currentSession) return;
+
+  if(!confirm("Reject this image? It will not appear in the public gallery.")) return;
+
+  button.disabled = true;
+
+  const {error} = await db
+    .from("gallery_submissions")
+    .update({status:"rejected"})
+    .eq("id",item.id)
+    .eq("status","pending");
+
+  if(error){
+    showStatus("adminStatus","Rejection failed: "+error.message);
+    button.disabled = false;
+  }else{
+    showStatus("adminStatus","Submission rejected.");
+    await loadPending();
+  }
+}
+
+$("logoutButton").addEventListener("click",async()=>{
+  await db.auth.signOut();
+  showStatus("loginStatus","You have been logged out.");
+});
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="INITIAL_SESSION" || event==="SIGNED_IN" || event==="SIGNED_OUT"){
+    setTimeout(()=>checkOwnerSession(session),0);
+  }
+});
+
+loadGallery();
+</script>
+
 </body>
 </html>
