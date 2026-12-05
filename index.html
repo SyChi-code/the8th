@@ -435,22 +435,37 @@ header h1 {
   margin: 0;
 }
 
+
 #toggleUploadButton {
-  
-#toggleUploadButton {
+  display: block !important;
   position: fixed !important;
-  top: 18px !important;
-  right: 22px !important;
-  z-index: 9999 !important;
-  background: #ff1493 !important;
-  color: white !important;
-  border: none !important;
-  border-radius: 25px !important;
-  padding: 9px 16px !important;
-  font-size: 12px !important;
+  top: 20px !important;
+  right: 20px !important;
+  z-index: 99999 !important;
+
+  background-color: #ff0080 !important;
+  color: #ffffff !important;
+
+  border: 2px solid #ff0080 !important;
+  border-radius: 30px !important;
+
+  padding: 12px 22px !important;
+  font-size: 14px !important;
   font-weight: bold !important;
+
   width: auto !important;
-  box-shadow: 0 3px 12px rgba(255, 20, 147, .3);
+  min-width: 145px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  box-shadow: 0 4px 15px rgba(255, 0, 128, 0.4) !important;
+}
+
+#toggleUploadButton:hover {
+  background-color: #e60073 !important;
+  border-color: #e60073 !important;
+}
+
 }
 
   white-space: nowrap;
