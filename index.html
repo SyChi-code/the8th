@@ -547,10 +547,16 @@
     <video id="lightboxVideo" class="hidden" controls playsinline></video>
   </div>
 
-  <!-- Hidden YouTube player container (required by IFrame API) -->
-  <div id="ytPlayer" style="position:fixed;bottom:0;left:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"></div>
-
-  <script src="https://www.youtube.com/iframe_api"></script>
+  <!-- YouTube playlist iframe (hidden, plays audio only) -->
+  <div style="position:fixed;bottom:0;left:0;right:0;z-index:70;height:0;overflow:hidden;pointer-events:none;">
+    <iframe
+      id="ytIframe"
+      src="https://www.youtube.com/embed/videoseries?list=PLgzTt0k8mXzE6H9DDgiY7Pd8pKZteis48&playsinline=1"
+      width="1" height="1"
+      frameborder="0"
+      allow="autoplay; encrypted-media">
+    </iframe>
+  </div>
 
   <script>
     // Supabase project settings
@@ -568,48 +574,21 @@
     let pendingLoadId = 0;
 
     // ─── YouTube Music Player ───────────────────────────────────────
-    let ytPlayer = null;
-    let ytReady = false;
     let isPlaying = false;
 
-    window.onYouTubeIframeAPIReady = function () {
-      ytPlayer = new YT.Player('ytPlayer', {
-        height: '0',
-        width: '0',
-        playerVars: {
-          list: 'PLgzTt0k8mXzE6H9DDgiY7Pd8pKZteis48',
-          listType: 'playlist',
-          autoplay: 0,
-          playsinline: 1
-        },
-        events: {
-          onReady: function () { ytReady = true; },
-          onStateChange: function (e) {
-            if (e.data === YT.PlayerState.PLAYING) {
-              isPlaying = true;
-              $("musicButton").title = "Pause music";
-              $("musicButton").setAttribute("aria-label", "Pause music");
-            } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
-              isPlaying = false;
-              $("musicButton").title = "Play music";
-              $("musicButton").setAttribute("aria-label", "Play music");
-            }
-          }
-        }
-      });
-    };
-
     $("musicButton").addEventListener("click", () => {
-      if (!ytReady || !ytPlayer) {
-        $("musicButton").title = "Still loading, try again in a moment.";
-        return;
-      }
+      const iframe = $("ytIframe");
+      if (!iframe) return;
 
-      if (isPlaying) {
-        ytPlayer.pauseVideo();
-      } else {
-        ytPlayer.playVideo();
-      }
+      const cmd = isPlaying ? "pauseVideo" : "playVideo";
+      iframe.contentWindow.postMessage(
+        '{"event":"command","func":"' + cmd + '","args":[]}',
+        '*'
+      );
+
+      isPlaying = !isPlaying;
+      $("musicButton").title = isPlaying ? "Pause music" : "Play music";
+      $("musicButton").setAttribute("aria-label", isPlaying ? "Pause music" : "Play music");
     });
 
     // ─── Utility ────────────────────────────────────────────────────
