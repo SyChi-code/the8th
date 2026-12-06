@@ -222,7 +222,6 @@
 
     .countdown-section h3 { margin: 0 0 6px; font: normal 20px Georgia,serif; color: var(--deep-pink); }
     .countdown-section .countdown-sub { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
-
     .countdown-grid { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
     .countdown-box {
@@ -358,13 +357,16 @@
       100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
     }
 
+    /* ─── Music popup ─── */
     #musicPopup {
       position: fixed;
       bottom: 170px;
       right: 24px;
       z-index: 85;
-      width: 320px;
+      width: 340px;
       max-width: calc(100vw - 48px);
+      max-height: 70vh;
+      overflow-y: auto;
       padding: 18px;
       background: #fff;
       border: 1px solid #f0dce4;
@@ -402,11 +404,65 @@
     .music-controls button.play-btn { width: 50px; height: 50px; font-size: 22px; background: var(--pink); color: #fff; }
     .music-controls button.play-btn:hover { background: var(--deep-pink); }
 
-    .up-next { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .up-next h4 { margin: 0 0 8px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
-    .up-next ul { margin: 0; padding: 0; list-style: none; max-height: 120px; overflow-y: auto; }
-    .up-next li { padding: 5px 0; font-size: 12px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .up-next li span { color: var(--muted); margin-right: 6px; }
+    .music-actions {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .music-actions button {
+      flex: 1;
+      padding: 8px;
+      font-size: 11px;
+      background: var(--blush);
+      color: var(--deep-pink);
+      box-shadow: none;
+    }
+
+    .music-actions button:hover { background: var(--pink); color: #fff; }
+
+    .queue-section {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .queue-section h4 {
+      margin: 0 0 8px;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .queue-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .queue-list li {
+      padding: 6px 4px;
+      font-size: 12px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-bottom: 1px solid #faf0f4;
+    }
+
+    .queue-list li.current {
+      color: var(--deep-pink);
+      font-weight: bold;
+    }
+
+    .queue-list li span.num {
+      color: var(--muted);
+      margin-right: 6px;
+      font-size: 10px;
+    }
 
     @media(max-width:700px) {
       #musicPopup { right: 12px; left: 12px; width: auto; bottom: 150px; }
@@ -440,7 +496,7 @@
     <div class="header-inner">
       <h1>the8th</h1>
       <div class="header-actions">
-        <button id="toggleUploadButton" type="button">+ Upload a Memory</button>
+        <button id="toggleUploadButton" type="button">+ Upload an 8th!</button>
         <button id="toggleOwnerButton" type="button">Owner Login</button>
       </div>
     </div>
@@ -472,12 +528,12 @@
     </div>
 
     <section id="uploadSection" class="hidden">
-      <h2>Upload a Memory</h2>
+      <h2>Upload an 8th!</h2>
       <form id="uploadForm">
         <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" required>
         <input id="imageTitle" type="text" maxlength="120" placeholder="Memory title" required>
         <textarea id="imageDescription" maxlength="500" placeholder="Description (optional)"></textarea>
-        <button id="uploadButton" type="submit">Submit Memory</button>
+        <button id="uploadButton" type="submit">Submit</button>
         <div id="uploadStatus" class="status"></div>
       </form>
     </section>
@@ -535,13 +591,17 @@
         <button id="btnPrev" type="button" title="Previous track">⏮</button>
         <button id="btnRewind" type="button" title="Rewind 10s">⏪</button>
         <button id="btnPlayPause" type="button" class="play-btn" title="Play/Pause">⏸</button>
-        <button id="btnForward" type="button" title="Forward 10s">⏩</button>
         <button id="btnNext" type="button" title="Next track">⏭</button>
       </div>
 
-      <div class="up-next" id="upNextSection">
-        <h4>Up Next</h4>
-        <ul id="upNextList"></ul>
+      <div class="music-actions">
+        <button id="btnStop" type="button">⏹ Stop & Clear</button>
+        <button id="btnSwitch" type="button">➕ New Playlist</button>
+      </div>
+
+      <div class="queue-section" id="queueSection">
+        <h4>Queue</h4>
+        <ul class="queue-list" id="queueList"></ul>
       </div>
     </div>
   </div>
@@ -646,6 +706,7 @@
     let playlistIds = [];
     let currentTrackIndex = 0;
     let seekInterval = null;
+    let trackTitles = {};
 
     function initYTPlayer() {
       if (ytPlayer) return;
@@ -758,14 +819,47 @@
       $("musicSetup").classList.add("hidden");
       $("musicNowPlaying").classList.remove("hidden");
       $("musicPlayBtn").textContent = "▶ Play";
+      $("musicUrl").value = "";
       setTimeout(updateNowPlaying, 1500);
     });
 
+    // Stop & Clear
+    $("btnStop").addEventListener("click", () => {
+      if (ytPlayer && ytReady) {
+        ytPlayer.stopVideo();
+        ytPlayer.clearVideo();
+      }
+      isPlaying = false;
+      stopSeekUpdater();
+      playlistIds = [];
+      currentTrackIndex = 0;
+      $("currentTrackTitle").textContent = "Stopped";
+      $("trackInfo").textContent = "";
+      $("queueList").innerHTML = "";
+      $("queueSection").classList.add("hidden");
+      $("seekFill").style.width = "0%";
+      $("seekThumb").style.left = "0%";
+      $("seekCurrent").textContent = "0:00";
+      $("seekTotal").textContent = "0:00";
+      $("btnPlayPause").textContent = "▶";
+    });
+
+    // Switch to add new playlist
+    $("btnSwitch").addEventListener("click", () => {
+      $("musicNowPlaying").classList.add("hidden");
+      $("musicSetup").classList.remove("hidden");
+      $("musicUrl").focus();
+    });
+
     async function fetchTrackTitle(videoId) {
+      if (trackTitles[videoId]) return trackTitles[videoId];
       try {
         const res = await fetch("https://noembed.com/embed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + videoId));
         const data = await res.json();
-        if (data.title) return data.title;
+        if (data.title) {
+          trackTitles[videoId] = data.title;
+          return data.title;
+        }
       } catch (e) {}
       return "Track";
     }
@@ -776,33 +870,29 @@
       $("currentTrackTitle").textContent = videoData ? videoData.title : "Loading...";
       playlistIds = ytPlayer.getPlaylist ? ytPlayer.getPlaylist() : [];
       currentTrackIndex = ytPlayer.getPlaylistIndex ? ytPlayer.getPlaylistIndex() : 0;
+
       if (playlistIds.length > 0) {
         $("trackInfo").textContent = "Track " + (currentTrackIndex + 1) + " of " + playlistIds.length;
-        await updateUpNext();
+        $("queueSection").classList.remove("hidden");
+        await updateQueue();
       } else {
         $("trackInfo").textContent = "Single track";
-        $("upNextSection").classList.add("hidden");
+        $("queueSection").classList.add("hidden");
       }
     }
 
-    async function updateUpNext() {
-      const list = $("upNextList");
+    async function updateQueue() {
+      const list = $("queueList");
       list.innerHTML = "";
-      const upcoming = [];
-      for (let i = currentTrackIndex + 1; i < Math.min(currentTrackIndex + 5, playlistIds.length); i++) {
-        upcoming.push(playlistIds[i]);
-      }
-      if (upcoming.length < 4 && playlistIds.length > 1) {
-        for (let i = 0; i < playlistIds.length && upcoming.length < 4; i++) {
-          if (i !== currentTrackIndex && !upcoming.includes(playlistIds[i])) upcoming.push(playlistIds[i]);
-        }
-      }
-      for (const vid of upcoming) {
+
+      for (let i = 0; i < playlistIds.length; i++) {
         const li = document.createElement("li");
-        li.innerHTML = "<span>▸</span> ...";
+        if (i === currentTrackIndex) li.className = "current";
+        li.innerHTML = '<span class="num">' + (i + 1) + '.</span> ...';
         list.appendChild(li);
-        const title = await fetchTrackTitle(vid);
-        li.innerHTML = "<span>▸</span> " + title;
+
+        const title = await fetchTrackTitle(playlistIds[i]);
+        li.innerHTML = '<span class="num">' + (i + 1) + '.</span> ' + title;
       }
     }
 
@@ -822,12 +912,6 @@
       if (!ytReady) return;
       ytPlayer.previousVideo();
       setTimeout(updateNowPlaying, 1000);
-    });
-
-    $("btnForward").addEventListener("click", () => {
-      if (!ytReady) return;
-      const current = ytPlayer.getCurrentTime();
-      ytPlayer.seekTo(current + 10, true);
     });
 
     $("btnRewind").addEventListener("click", () => {
@@ -865,7 +949,7 @@
     $("toggleUploadButton").addEventListener("click", () => {
       const panel = $("uploadSection");
       const isNowHidden = panel.classList.toggle("hidden");
-      $("toggleUploadButton").textContent = isNowHidden ? "+ Upload a Memory" : "Close Upload";
+      $("toggleUploadButton").textContent = isNowHidden ? "+ Upload an 8th!" : "Close Upload";
       if (!isNowHidden) panel.scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
