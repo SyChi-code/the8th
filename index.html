@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>the8th</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
 
   <style>
     :root {
@@ -97,34 +98,18 @@
       animation: peonySpin 12s linear infinite;
     }
 
-    #musicButton:hover span {
-      animation-duration: 2.5s;
-    }
-
-    #musicButton:focus-visible {
-      outline: 3px solid var(--deep-pink);
-      outline-offset: 4px;
-    }
+    #musicButton:hover span { animation-duration: 2.5s; }
+    #musicButton:focus-visible { outline: 3px solid var(--deep-pink); outline-offset: 4px; }
 
     @media(max-width:700px) {
-      #musicButton {
-        right: 16px;
-        bottom: 82px;
-        width: 58px;
-        height: 58px;
-        font-size: 31px;
-      }
+      #musicButton { right: 16px; bottom: 82px; width: 58px; height: 58px; font-size: 31px; }
     }
 
     @media(prefers-reduced-motion: reduce) {
       header h1::before, #musicButton span { animation: none; }
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
 
     input,textarea,button { font: inherit; }
 
@@ -168,27 +153,12 @@
       box-shadow: 0 8px 18px rgba(169,71,112,.2);
     }
 
-    button:disabled {
-      opacity: .55;
-      cursor: not-allowed;
-    }
-
+    button:disabled { opacity: .55; cursor: not-allowed; }
     #toggleUploadButton { background: var(--deep-pink); }
-
-    #toggleOwnerButton {
-      color: var(--deep-pink);
-      background: #fff;
-      border: 1px solid var(--border);
-      box-shadow: none;
-    }
-
+    #toggleOwnerButton { color: var(--deep-pink); background: #fff; border: 1px solid var(--border); box-shadow: none; }
     #toggleOwnerButton:hover { background: var(--blush); }
 
-    main {
-      max-width: 1500px;
-      margin: 0 auto;
-      padding: 30px 4% 60px;
-    }
+    main { max-width: 1500px; margin: 0 auto; padding: 30px 4% 60px; }
 
     .welcome {
       position: relative;
@@ -240,7 +210,6 @@
       line-height: 1.75;
     }
 
-    /* ─── Countdown Timer ─── */
     .countdown-section {
       margin: 0 0 22px;
       padding: 28px 24px;
@@ -251,24 +220,10 @@
       box-shadow: 0 8px 28px rgba(233,107,154,.1);
     }
 
-    .countdown-section h3 {
-      margin: 0 0 6px;
-      font: normal 20px Georgia,serif;
-      color: var(--deep-pink);
-    }
+    .countdown-section h3 { margin: 0 0 6px; font: normal 20px Georgia,serif; color: var(--deep-pink); }
+    .countdown-section .countdown-sub { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
 
-    .countdown-section .countdown-sub {
-      margin: 0 0 18px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .countdown-grid {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+    .countdown-grid { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
     .countdown-box {
       display: flex;
@@ -282,19 +237,8 @@
       box-shadow: 0 4px 12px rgba(233,107,154,.08);
     }
 
-    .countdown-box .num {
-      font: bold 32px Georgia,serif;
-      color: var(--deep-pink);
-      line-height: 1;
-    }
-
-    .countdown-box .label {
-      margin-top: 4px;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--muted);
-    }
+    .countdown-box .num { font: bold 32px Georgia,serif; color: var(--deep-pink); line-height: 1; }
+    .countdown-box .label { margin-top: 4px; font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
 
     .countdown-today {
       display: none;
@@ -307,13 +251,8 @@
       color: var(--deep-pink);
     }
 
-    .countdown-today.special {
-      background: linear-gradient(135deg, #fce4ec, #fff8e1);
-      border-color: #f8bbd0;
-      font-size: 20px;
-    }
+    .countdown-today.special { background: linear-gradient(135deg, #fce4ec, #fff8e1); border-color: #f8bbd0; font-size: 20px; }
 
-    /* ─── Anniversary Banner ─── */
     .anniversary-banner {
       display: none;
       margin: 0 0 22px;
@@ -331,23 +270,9 @@
       to { box-shadow: 0 12px 48px rgba(233,107,154,.3); }
     }
 
-    .anniversary-banner h3 {
-      margin: 0 0 8px;
-      font: normal 26px Georgia,serif;
-      color: var(--deep-pink);
-    }
-
-    .anniversary-banner p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .anniversary-banner .big-emoji {
-      font-size: 42px;
-      display: block;
-      margin-bottom: 10px;
-    }
+    .anniversary-banner h3 { margin: 0 0 8px; font: normal 26px Georgia,serif; color: var(--deep-pink); }
+    .anniversary-banner p { margin: 0; font-size: 14px; color: var(--muted); }
+    .anniversary-banner .big-emoji { font-size: 42px; display: block; margin-bottom: 10px; }
 
     section {
       margin: 0 auto 22px;
@@ -358,58 +283,19 @@
       box-shadow: var(--shadow);
     }
 
-    section h2 {
-      margin: 0 0 14px;
-      color: var(--deep-pink);
-      font: normal 25px Georgia,serif;
-    }
-
+    section h2 { margin: 0 0 14px; color: var(--deep-pink); font: normal 25px Georgia,serif; }
     section p { color: var(--muted); line-height: 1.6; }
-
     .hidden { display: none !important; }
 
-    #uploadSection,#ownerLoginSection {
-      width: min(100%,430px);
-      padding: 20px;
-      background: linear-gradient(145deg,#fff8fa,#fff);
-    }
-
+    #uploadSection,#ownerLoginSection { width: min(100%,430px); padding: 20px; background: linear-gradient(145deg,#fff8fa,#fff); }
     #uploadSection h2,#ownerLoginSection h2 { font-size: 22px; }
+    #uploadForm input,#uploadForm textarea,#loginForm input { padding: 10px 12px; font-size: 13px; }
+    #uploadForm button,#loginForm button { width: 100%; padding: 11px 14px; font-size: 13px; }
 
-    #uploadForm input,#uploadForm textarea,#loginForm input {
-      padding: 10px 12px;
-      font-size: 13px;
-    }
-
-    #uploadForm button,#loginForm button {
-      width: 100%;
-      padding: 11px 14px;
-      font-size: 13px;
-    }
-
-    #gallerySection {
-      width: 100%;
-      margin-top: 12px;
-      padding: 26px;
-    }
-
-    #gallerySection h2 {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    #gallerySection h2::after {
-      content: '';
-      height: 1px;
-      flex: 1;
-      background: var(--border);
-    }
-
-    #gallery {
-      columns: 5 190px;
-      column-gap: 18px;
-    }
+    #gallerySection { width: 100%; margin-top: 12px; padding: 26px; }
+    #gallerySection h2 { display: flex; align-items: center; gap: 12px; }
+    #gallerySection h2::after { content: ''; height: 1px; flex: 1; background: var(--border); }
+    #gallery { columns: 5 190px; column-gap: 18px; }
 
     .image-card {
       position: relative;
@@ -424,69 +310,19 @@
       transition: transform .22s,box-shadow .22s;
     }
 
-    .image-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 13px 28px rgba(143,72,99,.14);
-    }
-
-    .image-card img,.image-card video {
-      display: block;
-      width: 100%;
-      border-radius: 13px;
-    }
-
+    .image-card:hover { transform: translateY(-4px); box-shadow: 0 13px 28px rgba(143,72,99,.14); }
+    .image-card img,.image-card video { display: block; width: 100%; border-radius: 13px; }
     .image-card video { background: #211820; }
+    .image-card p { margin: 10px 7px 7px; color: var(--text); font: bold 14px Georgia,serif; }
 
-    .image-card p {
-      margin: 10px 7px 7px;
-      color: var(--text);
-      font: bold 14px Georgia,serif;
-    }
+    .status { margin: 10px 0; color: var(--deep-pink); font-size: 13px; white-space: pre-wrap; }
 
-    .status {
-      margin: 10px 0;
-      color: var(--deep-pink);
-      font-size: 13px;
-      white-space: pre-wrap;
-    }
+    .pending-item { margin: 14px 0; padding: 17px; background: var(--pale); border: 1px solid var(--border); border-radius: 18px; }
+    .pending-item img,.pending-item video { display: block; max-width: min(100%,420px); max-height: 320px; margin: 12px 0; object-fit: contain; border-radius: 13px; background: #1f1720; }
 
-    .pending-item {
-      margin: 14px 0;
-      padding: 17px;
-      background: var(--pale);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-    }
-
-    .pending-item img,.pending-item video {
-      display: block;
-      max-width: min(100%,420px);
-      max-height: 320px;
-      margin: 12px 0;
-      object-fit: contain;
-      border-radius: 13px;
-      background: #1f1720;
-    }
-
-    .delete-memory-button {
-      background: #815b6b;
-      box-shadow: none;
-      font-size: 12px;
-      padding: 8px 14px;
-    }
-
-    .delete-memory-button:hover {
-      background: #a33f55;
-    }
-
-    .gallery-delete-button {
-      display: block;
-      width: 100%;
-      margin: 8px 0 2px;
-      padding: 8px;
-      font-size: 12px;
-    }
-
+    .delete-memory-button { background: #815b6b; box-shadow: none; font-size: 12px; padding: 8px 14px; }
+    .delete-memory-button:hover { background: #a33f55; }
+    .gallery-delete-button { display: block; width: 100%; margin: 8px 0 2px; padding: 8px; font-size: 12px; }
     #logoutButton { background: #815b6b; }
 
     #lightbox {
@@ -500,23 +336,9 @@
       background: rgba(55,25,38,.95);
     }
 
-    #lightbox img,#lightbox video {
-      max-width: 95%;
-      max-height: 90vh;
-      object-fit: contain;
-      border-radius: 12px;
-    }
-
-    #lightbox video {
-      width: min(100%,1100px);
-      background: #000;
-    }
-
-    #lightbox button {
-      position: absolute;
-      top: 15px;
-      right: 15px;
-    }
+    #lightbox img,#lightbox video { max-width: 95%; max-height: 90vh; object-fit: contain; border-radius: 12px; }
+    #lightbox video { width: min(100%,1100px); background: #000; }
+    #lightbox button { position: absolute; top: 15px; right: 15px; }
 
     .floating-heart {
       position: fixed;
@@ -536,7 +358,6 @@
       100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
     }
 
-    /* ─── Music popup ─── */
     #musicPopup {
       position: fixed;
       bottom: 170px;
@@ -551,72 +372,17 @@
       box-shadow: 0 16px 44px rgba(143,72,99,.18);
     }
 
-    #musicPopup .now-playing {
-      margin: 0 0 4px;
-      font: bold 14px Georgia,serif;
-      color: var(--deep-pink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    #musicPopup .now-playing { margin: 0 0 4px; font: bold 14px Georgia,serif; color: var(--deep-pink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #musicPopup .track-info { margin: 0 0 10px; font-size: 11px; color: var(--muted); }
 
-    #musicPopup .track-info {
-      margin: 0 0 10px;
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .seek-bar-wrap { margin: 10px 0 4px; display: flex; align-items: center; gap: 8px; }
+    .seek-bar-wrap .time { font-size: 10px; color: var(--muted); min-width: 32px; text-align: center; }
 
-    /* ─── Seek bar ─── */
-    .seek-bar-wrap {
-      margin: 10px 0 4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .seek-bar { flex: 1; height: 6px; background: var(--blush); border-radius: 3px; cursor: pointer; position: relative; }
+    .seek-bar .fill { height: 100%; background: var(--pink); border-radius: 3px; width: 0%; transition: width .2s linear; }
+    .seek-bar .thumb { position: absolute; top: 50%; left: 0%; transform: translate(-50%, -50%); width: 12px; height: 12px; background: var(--deep-pink); border-radius: 50%; box-shadow: 0 2px 6px rgba(169,71,112,.3); }
 
-    .seek-bar-wrap .time {
-      font-size: 10px;
-      color: var(--muted);
-      min-width: 32px;
-      text-align: center;
-    }
-
-    .seek-bar {
-      flex: 1;
-      height: 6px;
-      background: var(--blush);
-      border-radius: 3px;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .seek-bar .fill {
-      height: 100%;
-      background: var(--pink);
-      border-radius: 3px;
-      width: 0%;
-      transition: width .2s linear;
-    }
-
-    .seek-bar .thumb {
-      position: absolute;
-      top: 50%;
-      left: 0%;
-      transform: translate(-50%, -50%);
-      width: 12px;
-      height: 12px;
-      background: var(--deep-pink);
-      border-radius: 50%;
-      box-shadow: 0 2px 6px rgba(169,71,112,.3);
-    }
-
-    .music-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin: 10px 0;
-    }
+    .music-controls { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 10px 0; }
 
     .music-controls button {
       width: 42px;
@@ -632,118 +398,38 @@
       margin: 0;
     }
 
-    .music-controls button:hover {
-      background: var(--pink);
-      color: #fff;
-      transform: scale(1.1);
-    }
+    .music-controls button:hover { background: var(--pink); color: #fff; transform: scale(1.1); }
+    .music-controls button.play-btn { width: 50px; height: 50px; font-size: 22px; background: var(--pink); color: #fff; }
+    .music-controls button.play-btn:hover { background: var(--deep-pink); }
 
-    .music-controls button.play-btn {
-      width: 50px;
-      height: 50px;
-      font-size: 22px;
-      background: var(--pink);
-      color: #fff;
-    }
-
-    .music-controls button.play-btn:hover {
-      background: var(--deep-pink);
-    }
-
-    .up-next {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
-
-    .up-next h4 {
-      margin: 0 0 8px;
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .up-next ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      max-height: 120px;
-      overflow-y: auto;
-    }
-
-    .up-next li {
-      padding: 5px 0;
-      font-size: 12px;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .up-next li span {
-      color: var(--muted);
-      margin-right: 6px;
-    }
+    .up-next { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .up-next h4 { margin: 0 0 8px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .up-next ul { margin: 0; padding: 0; list-style: none; max-height: 120px; overflow-y: auto; }
+    .up-next li { padding: 5px 0; font-size: 12px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .up-next li span { color: var(--muted); margin-right: 6px; }
 
     @media(max-width:700px) {
-      #musicPopup {
-        right: 12px;
-        left: 12px;
-        width: auto;
-        bottom: 150px;
-      }
+      #musicPopup { right: 12px; left: 12px; width: auto; bottom: 150px; }
     }
 
-    @media(max-width:1000px) {
-      #gallery { columns: 4 160px; }
-    }
+    @media(max-width:1000px) { #gallery { columns: 4 160px; } }
 
     @media(max-width:700px) {
-      .header-inner {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 10px;
-      }
-
+      .header-inner { align-items: flex-start; flex-direction: column; gap: 10px; }
       header h1 { font-size: 27px; }
       .header-actions { width: 100%; }
-
-      #toggleUploadButton,#toggleOwnerButton {
-        flex: 1;
-        font-size: 12px;
-        padding: 10px 12px;
-      }
-
+      #toggleUploadButton,#toggleOwnerButton { flex: 1; font-size: 12px; padding: 10px 12px; }
       main { padding: 18px 4% 40px; }
-
-      .welcome {
-        padding: 30px 24px;
-        border-radius: 22px;
-      }
-
-      .welcome::after {
-        right: -10px;
-        top: 28px;
-        font-size: 115px;
-      }
-
+      .welcome { padding: 30px 24px; border-radius: 22px; }
+      .welcome::after { right: -10px; top: 28px; font-size: 115px; }
       .welcome p { font-size: 14px; }
       section { padding: 17px; }
-
       .countdown-section { padding: 20px 16px; }
       .countdown-box { min-width: 60px; padding: 10px 8px; }
       .countdown-box .num { font-size: 26px; }
-
       #gallerySection { padding: 18px 13px; }
       #gallery { columns: 2 125px; column-gap: 11px; }
-
-      .image-card {
-        margin-bottom: 12px;
-        padding: 5px;
-        border-radius: 15px;
-      }
-
+      .image-card { margin-bottom: 12px; padding: 5px; border-radius: 15px; }
       .image-card img,.image-card video { border-radius: 11px; }
     }
   </style>
@@ -767,14 +453,12 @@
       <p>New photos drop every 8th of the month.</p>
     </div>
 
-    <!-- Anniversary banner (shown on the 8th) -->
     <div id="anniversaryBanner" class="anniversary-banner">
       <span class="big-emoji" id="anniversaryEmoji">💕</span>
       <h3 id="anniversaryTitle"></h3>
       <p id="anniversaryText"></p>
     </div>
 
-    <!-- Countdown to next 8th -->
     <div class="countdown-section">
       <h3 id="countdownTitle">Next drop in...</h3>
       <p class="countdown-sub" id="countdownSub"></p>
@@ -827,7 +511,6 @@
     <span aria-hidden="true">🌸</span>
   </button>
 
-  <!-- Music popup -->
   <div id="musicPopup" class="hidden">
     <div id="musicSetup">
       <p style="margin:0 0 10px;font-size:13px;color:#927783;">Paste a YouTube playlist or video link:</p>
@@ -839,7 +522,6 @@
       <p class="now-playing" id="currentTrackTitle">Loading...</p>
       <p class="track-info" id="trackInfo"></p>
 
-      <!-- Seek bar -->
       <div class="seek-bar-wrap">
         <span class="time" id="seekCurrent">0:00</span>
         <div class="seek-bar" id="seekBar">
@@ -872,8 +554,6 @@
 
   <div id="ytPlayer" style="position:fixed;bottom:0;left:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"></div>
 
-  <script src="https://www.youtube.com/iframe_api"></script>
-
   <script>
     const SUPABASE_URL = "https://yhadeycxgtvcyqclrqkm.supabase.co";
     const SUPABASE_KEY = "sb_publishable_AYXCd2XLkMcxYd4H3cWYvw_3K-KurtZ";
@@ -903,9 +583,8 @@
     function updateCountdown() {
       const now = new Date();
       const isToday8th = now.getDate() === 8;
-      const isAug8 = isToday8th && now.getMonth() === 7; // August = month 7
+      const isAug8 = isToday8th && now.getMonth() === 7;
 
-      // Anniversary banner
       const banner = $("anniversaryBanner");
       if (isToday8th) {
         banner.style.display = "block";
@@ -924,7 +603,6 @@
         banner.style.display = "none";
       }
 
-      // Countdown
       if (isToday8th) {
         $("countdownGrid").style.display = "none";
         $("countdownTitle").textContent = "🌸 It's the 8th!";
@@ -969,7 +647,12 @@
     let currentTrackIndex = 0;
     let seekInterval = null;
 
-    window.onYouTubeIframeAPIReady = function () {
+    function initYTPlayer() {
+      if (ytPlayer) return;
+      if (typeof YT === 'undefined' || !YT.Player) {
+        setTimeout(initYTPlayer, 500);
+        return;
+      }
       ytPlayer = new YT.Player('ytPlayer', {
         height: '0',
         width: '0',
@@ -992,7 +675,10 @@
           }
         }
       });
-    };
+    }
+
+    initYTPlayer();
+    window.onYouTubeIframeAPIReady = function () { initYTPlayer(); };
 
     function startSeekUpdater() {
       stopSeekUpdater();
@@ -1014,16 +700,13 @@
       if (!ytPlayer || !ytReady) return;
       const current = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
       const duration = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
-
       $("seekCurrent").textContent = formatTime(current);
       $("seekTotal").textContent = formatTime(duration);
-
       const pct = duration > 0 ? (current / duration) * 100 : 0;
       $("seekFill").style.width = pct + "%";
       $("seekThumb").style.left = pct + "%";
     }
 
-    // Click to seek
     $("seekBar").addEventListener("click", (e) => {
       if (!ytPlayer || !ytReady) return;
       const rect = e.currentTarget.getBoundingClientRect();
@@ -1055,7 +738,13 @@
       }
 
       if (!ytReady) {
-        $("musicPlayBtn").textContent = "⏳ Loading...";
+        $("musicPlayBtn").textContent = "⏳ Still loading API...";
+        setTimeout(() => {
+          if (!ytReady) {
+            $("musicPlayBtn").textContent = "✗ API failed. Refresh page.";
+            setTimeout(() => { $("musicPlayBtn").textContent = "▶ Play"; }, 3000);
+          }
+        }, 5000);
         return;
       }
 
@@ -1069,7 +758,6 @@
       $("musicSetup").classList.add("hidden");
       $("musicNowPlaying").classList.remove("hidden");
       $("musicPlayBtn").textContent = "▶ Play";
-
       setTimeout(updateNowPlaying, 1500);
     });
 
@@ -1078,20 +766,16 @@
         const res = await fetch("https://noembed.com/embed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + videoId));
         const data = await res.json();
         if (data.title) return data.title;
-      } catch (e) { /* silent */ }
+      } catch (e) {}
       return "Track";
     }
 
     async function updateNowPlaying() {
       if (!ytPlayer || !ytReady) return;
-
       const videoData = ytPlayer.getVideoData ? ytPlayer.getVideoData() : null;
-      const title = videoData ? videoData.title : "Loading...";
-      $("currentTrackTitle").textContent = title;
-
+      $("currentTrackTitle").textContent = videoData ? videoData.title : "Loading...";
       playlistIds = ytPlayer.getPlaylist ? ytPlayer.getPlaylist() : [];
       currentTrackIndex = ytPlayer.getPlaylistIndex ? ytPlayer.getPlaylistIndex() : 0;
-
       if (playlistIds.length > 0) {
         $("trackInfo").textContent = "Track " + (currentTrackIndex + 1) + " of " + playlistIds.length;
         await updateUpNext();
@@ -1104,20 +788,15 @@
     async function updateUpNext() {
       const list = $("upNextList");
       list.innerHTML = "";
-
       const upcoming = [];
       for (let i = currentTrackIndex + 1; i < Math.min(currentTrackIndex + 5, playlistIds.length); i++) {
         upcoming.push(playlistIds[i]);
       }
-
       if (upcoming.length < 4 && playlistIds.length > 1) {
         for (let i = 0; i < playlistIds.length && upcoming.length < 4; i++) {
-          if (i !== currentTrackIndex && !upcoming.includes(playlistIds[i])) {
-            upcoming.push(playlistIds[i]);
-          }
+          if (i !== currentTrackIndex && !upcoming.includes(playlistIds[i])) upcoming.push(playlistIds[i]);
         }
       }
-
       for (const vid of upcoming) {
         const li = document.createElement("li");
         li.innerHTML = "<span>▸</span> ...";
@@ -1229,7 +908,6 @@
 
       galleryImages.forEach((item) => {
         const { data: urlData } = db.storage.from("gallery-public").getPublicUrl(item.public_path);
-
         const card = document.createElement("div");
         card.className = "image-card";
 
