@@ -433,6 +433,121 @@
       }
     }
 
+    /* ─── Music popup ─── */
+    #musicPopup {
+      position: fixed;
+      bottom: 170px;
+      right: 24px;
+      z-index: 85;
+      width: 320px;
+      max-width: calc(100vw - 48px);
+      padding: 18px;
+      background: #fff;
+      border: 1px solid #f0dce4;
+      border-radius: 20px;
+      box-shadow: 0 16px 44px rgba(143,72,99,.18);
+    }
+
+    #musicPopup .now-playing {
+      margin: 0 0 4px;
+      font: bold 14px Georgia,serif;
+      color: var(--deep-pink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #musicPopup .track-info {
+      margin: 0 0 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px 0;
+    }
+
+    .music-controls button {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      border-radius: 50%;
+      background: var(--blush);
+      color: var(--deep-pink);
+      box-shadow: none;
+      margin: 0;
+    }
+
+    .music-controls button:hover {
+      background: var(--pink);
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    .music-controls button.play-btn {
+      width: 50px;
+      height: 50px;
+      font-size: 22px;
+      background: var(--pink);
+      color: #fff;
+    }
+
+    .music-controls button.play-btn:hover {
+      background: var(--deep-pink);
+    }
+
+    .up-next {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .up-next h4 {
+      margin: 0 0 8px;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .up-next ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .up-next li {
+      padding: 5px 0;
+      font-size: 12px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .up-next li span {
+      color: var(--muted);
+      margin-right: 6px;
+    }
+
+    @media(max-width:700px) {
+      #musicPopup {
+        right: 12px;
+        left: 12px;
+        width: auto;
+        bottom: 150px;
+      }
+    }
+
     @media(max-width:1000px) {
       #gallery { columns: 4 160px; }
     }
@@ -541,10 +656,31 @@
     <span aria-hidden="true">🌸</span>
   </button>
 
-  <div id="musicPopup" class="hidden" style="position:fixed;bottom:170px;right:24px;z-index:85;width:280px;padding:16px;background:#fff;border:1px solid #f0dce4;border-radius:18px;box-shadow:0 12px 34px rgba(143,72,99,.15);">
-    <p style="margin:0 0 10px;font-size:13px;color:#927783;">Paste a YouTube or Spotify link:</p>
-    <input id="musicUrl" type="url" placeholder="https://youtube.com/playlist?list=..." style="font-size:12px;padding:9px 11px;">
-    <button id="musicPlayBtn" type="button" style="width:100%;margin-top:10px;padding:9px;font-size:13px;">▶ Play</button>
+  <!-- Music popup -->
+  <div id="musicPopup" class="hidden">
+    <!-- Setup view -->
+    <div id="musicSetup">
+      <p style="margin:0 0 10px;font-size:13px;color:#927783;">Paste a YouTube playlist or video link:</p>
+      <input id="musicUrl" type="url" placeholder="https://youtube.com/playlist?list=..." style="font-size:12px;padding:9px 11px;">
+      <button id="musicPlayBtn" type="button" style="width:100%;margin-top:10px;padding:9px;font-size:13px;">▶ Play</button>
+    </div>
+
+    <!-- Now playing view -->
+    <div id="musicNowPlaying" class="hidden">
+      <p class="now-playing" id="currentTrackTitle">Loading...</p>
+      <p class="track-info" id="trackInfo"></p>
+      <div class="music-controls">
+        <button id="btnPrev" type="button" title="Previous track">⏮</button>
+        <button id="btnRewind" type="button" title="Rewind 10s">⏪</button>
+        <button id="btnPlayPause" type="button" class="play-btn" title="Play/Pause">⏸</button>
+        <button id="btnForward" type="button" title="Forward 10s">⏩</button>
+        <button id="btnNext" type="button" title="Next track">⏭</button>
+      </div>
+      <div class="up-next" id="upNextSection">
+        <h4>Up Next</h4>
+        <ul id="upNextList"></ul>
+      </div>
+    </div>
   </div>
 
   <div id="lightbox" aria-label="Enlarged memory viewer">
@@ -553,7 +689,10 @@
     <video id="lightboxVideo" class="hidden" controls playsinline></video>
   </div>
 
-  <iframe id="musicIframe" style="position:fixed;bottom:0;left:0;width:1px;height:1px;overflow:hidden;pointer-events:none;" allow="autoplay; encrypted-media" title="Music player"></iframe>
+  <!-- Hidden YouTube player -->
+  <div id="ytPlayer" style="position:fixed;bottom:0;left:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
 
   <script>
     // Supabase project settings
@@ -571,45 +710,179 @@
     let pendingLoadId = 0;
 
     // ─── Music Player ───────────────────────────────────────────────
-    $("musicButton").addEventListener("click", () => {
-      $("musicPopup").classList.toggle("hidden");
-    });
+    let ytPlayer = null;
+    let ytReady = false;
+    let isPlaying = false;
+    let playlistIds = [];
+    let currentTrackIndex = 0;
+    let trackTitles = {}; // cache: videoId -> title
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player('ytPlayer', {
+        height: '0',
+        width: '0',
+        playerVars: { playsinline: 1 },
+        events: {
+          onReady: function () { ytReady = true; },
+          onStateChange: function (e) {
+            if (e.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              $("btnPlayPause").textContent = "⏸";
+              updateNowPlaying();
+            } else if (e.data === YT.PlayerState.PAUSED) {
+              isPlaying = false;
+              $("btnPlayPause").textContent = "▶";
+            } else if (e.data === YT.PlayerState.ENDED) {
+              // Auto-advance is handled by YouTube, but update UI
+              setTimeout(updateNowPlaying, 500);
+            }
+          },
+          onApiChange: function () {
+            // Called when the playlist is fully loaded
+            updateNowPlaying();
+          }
+        }
+      });
+    };
+
+    function extractYouTubeId(url) {
+      const playlistMatch = url.match(/[?&]list=([\w-]+)/);
+      const videoMatch = url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
+      if (playlistMatch) return { type: 'playlist', id: playlistMatch[1] };
+      if (videoMatch) return { type: 'video', id: videoMatch[1] };
+      return null;
+    }
 
     $("musicPlayBtn").addEventListener("click", () => {
       const url = $("musicUrl").value.trim();
-      const iframe = $("musicIframe");
-
       if (!url) return;
 
-      let embedUrl = "";
-
-      if (url.includes("youtube.com") || url.includes("youtu.be")) {
-        const playlistMatch = url.match(/[?&]list=([\w-]+)/);
-        const videoMatch = url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);
-
-        if (playlistMatch) {
-          embedUrl = "https://www.youtube.com/embed/videoseries?list=" + playlistMatch[1] + "&autoplay=1";
-        } else if (videoMatch) {
-          embedUrl = "https://www.youtube.com/embed/" + videoMatch[1] + "?autoplay=1";
-        }
-      } else if (url.includes("open.spotify.com") || url.includes("spotify.com")) {
-        const idMatch = url.match(/playlist\/([\w-]+)|track\/([\w-]+)|album\/([\w-]+)/);
-        if (idMatch) {
-          const type = idMatch[1] ? "playlist" : idMatch[2] ? "track" : "album";
-          const id = idMatch[1] || idMatch[2] || idMatch[3];
-          embedUrl = "https://open.spotify.com/embed/" + type + "/" + id + "?utm_source=generator&theme=0";
-        }
-      }
-
-      if (!embedUrl) {
-        $("musicPlayBtn").textContent = "✗ Couldn't parse that link";
+      const parsed = extractYouTubeId(url);
+      if (!parsed) {
+        $("musicPlayBtn").textContent = "✗ Invalid YouTube link";
         setTimeout(() => { $("musicPlayBtn").textContent = "▶ Play"; }, 2000);
         return;
       }
 
-      iframe.src = embedUrl;
-      $("musicPlayBtn").textContent = "▶ Playing!";
-      setTimeout(() => { $("musicPlayBtn").textContent = "▶ Play"; }, 2000);
+      if (!ytReady) {
+        $("musicPlayBtn").textContent = "⏳ Loading...";
+        return;
+      }
+
+      if (parsed.type === 'playlist') {
+        ytPlayer.loadPlaylist({ list: parsed.id, listType: 'playlist' });
+      } else {
+        ytPlayer.loadVideoById(parsed.id);
+      }
+      ytPlayer.playVideo();
+
+      // Switch to now-playing view
+      $("musicSetup").classList.add("hidden");
+      $("musicNowPlaying").classList.remove("hidden");
+      $("musicPlayBtn").textContent = "▶ Play";
+
+      // Delay update to let the player load
+      setTimeout(updateNowPlaying, 1500);
+    });
+
+    async function fetchTrackTitle(videoId) {
+      if (trackTitles[videoId]) return trackTitles[videoId];
+      try {
+        const res = await fetch("https://noembed.com/embed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + videoId));
+        const data = await res.json();
+        if (data.title) {
+          trackTitles[videoId] = data.title;
+          return data.title;
+        }
+      } catch (e) { /* silent */ }
+      return "Track " + videoId.slice(0, 6);
+    }
+
+    async function updateNowPlaying() {
+      if (!ytPlayer || !ytReady) return;
+
+      const videoData = ytPlayer.getVideoData ? ytPlayer.getVideoData() : null;
+      const title = videoData ? videoData.title : "Loading...";
+      $("currentTrackTitle").textContent = title;
+
+      playlistIds = ytPlayer.getPlaylist ? ytPlayer.getPlaylist() : [];
+      currentTrackIndex = ytPlayer.getPlaylistIndex ? ytPlayer.getPlaylistIndex() : 0;
+
+      if (playlistIds.length > 0) {
+        $("trackInfo").textContent = "Track " + (currentTrackIndex + 1) + " of " + playlistIds.length;
+        await updateUpNext();
+      } else {
+        $("trackInfo").textContent = "Single track";
+        $("upNextSection").classList.add("hidden");
+      }
+    }
+
+    async function updateUpNext() {
+      const list = $("upNextList");
+      list.innerHTML = "";
+
+      // Show next 4 tracks
+      const upcoming = [];
+      for (let i = currentTrackIndex + 1; i < Math.min(currentTrackIndex + 5, playlistIds.length); i++) {
+        upcoming.push(playlistIds[i]);
+      }
+
+      // If we're near the end, wrap around
+      if (upcoming.length < 4 && playlistIds.length > 1) {
+        for (let i = 0; i < playlistIds.length && upcoming.length < 4; i++) {
+          if (i !== currentTrackIndex && !upcoming.includes(playlistIds[i])) {
+            upcoming.push(playlistIds[i]);
+          }
+        }
+      }
+
+      for (const vid of upcoming) {
+        const li = document.createElement("li");
+        li.innerHTML = "<span>▸</span> " + vid; // placeholder
+        list.appendChild(li);
+
+        const title = await fetchTrackTitle(vid);
+        li.innerHTML = "<span>▸</span> " + title;
+      }
+    }
+
+    // Control buttons
+    $("btnPlayPause").addEventListener("click", () => {
+      if (!ytReady) return;
+      if (isPlaying) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+      }
+    });
+
+    $("btnNext").addEventListener("click", () => {
+      if (!ytReady) return;
+      ytPlayer.nextVideo();
+      setTimeout(updateNowPlaying, 1000);
+    });
+
+    $("btnPrev").addEventListener("click", () => {
+      if (!ytReady) return;
+      ytPlayer.previousVideo();
+      setTimeout(updateNowPlaying, 1000);
+    });
+
+    $("btnForward").addEventListener("click", () => {
+      if (!ytReady) return;
+      const current = ytPlayer.getCurrentTime();
+      ytPlayer.seekTo(current + 10, true);
+    });
+
+    $("btnRewind").addEventListener("click", () => {
+      if (!ytReady) return;
+      const current = ytPlayer.getCurrentTime();
+      ytPlayer.seekTo(Math.max(0, current - 10), true);
+    });
+
+    // Toggle popup
+    $("musicButton").addEventListener("click", () => {
+      $("musicPopup").classList.toggle("hidden");
     });
 
     // ─── Utility ────────────────────────────────────────────────────
