@@ -357,7 +357,6 @@
       100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
     }
 
-    /* ─── Music popup ─── */
     #musicPopup {
       position: fixed;
       bottom: 170px;
@@ -404,11 +403,7 @@
     .music-controls button.play-btn { width: 50px; height: 50px; font-size: 22px; background: var(--pink); color: #fff; }
     .music-controls button.play-btn:hover { background: var(--deep-pink); }
 
-    .music-actions {
-      display: flex;
-      gap: 8px;
-      margin: 10px 0;
-    }
+    .music-actions { display: flex; gap: 8px; margin: 10px 0; }
 
     .music-actions button {
       flex: 1;
@@ -421,27 +416,10 @@
 
     .music-actions button:hover { background: var(--pink); color: #fff; }
 
-    .queue-section {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
+    .queue-section { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .queue-section h4 { margin: 0 0 8px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
 
-    .queue-section h4 {
-      margin: 0 0 8px;
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .queue-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      max-height: 200px;
-      overflow-y: auto;
-    }
+    .queue-list { margin: 0; padding: 0; list-style: none; max-height: 200px; overflow-y: auto; }
 
     .queue-list li {
       padding: 6px 4px;
@@ -453,16 +431,8 @@
       border-bottom: 1px solid #faf0f4;
     }
 
-    .queue-list li.current {
-      color: var(--deep-pink);
-      font-weight: bold;
-    }
-
-    .queue-list li span.num {
-      color: var(--muted);
-      margin-right: 6px;
-      font-size: 10px;
-    }
+    .queue-list li.current { color: var(--deep-pink); font-weight: bold; }
+    .queue-list li span.num { color: var(--muted); margin-right: 6px; font-size: 10px; }
 
     @media(max-width:700px) {
       #musicPopup { right: 12px; left: 12px; width: auto; bottom: 150px; }
@@ -497,7 +467,7 @@
       <h1>the8th</h1>
       <div class="header-actions">
         <button id="toggleUploadButton" type="button">+ Upload an 8th!</button>
-        <button id="toggleOwnerButton" type="button">Owner Login</button>
+        <button id="toggleOwnerButton" type="button">Bubba log in</button>
       </div>
     </div>
   </header>
@@ -539,7 +509,7 @@
     </section>
 
     <section id="ownerLoginSection" class="hidden">
-      <h2>Owner Login</h2>
+      <h2>Bubba log in</h2>
       <p>Sign in with the owner email address to review photo and video submissions.</p>
       <form id="loginForm">
         <input id="ownerEmail" type="email" value="symonchristian.work@gmail.com" required>
@@ -589,7 +559,6 @@
 
       <div class="music-controls">
         <button id="btnPrev" type="button" title="Previous track">⏮</button>
-        <button id="btnRewind" type="button" title="Rewind 10s">⏪</button>
         <button id="btnPlayPause" type="button" class="play-btn" title="Play/Pause">⏸</button>
         <button id="btnNext" type="button" title="Next track">⏭</button>
       </div>
@@ -823,7 +792,6 @@
       setTimeout(updateNowPlaying, 1500);
     });
 
-    // Stop & Clear
     $("btnStop").addEventListener("click", () => {
       if (ytPlayer && ytReady) {
         ytPlayer.stopVideo();
@@ -844,7 +812,6 @@
       $("btnPlayPause").textContent = "▶";
     });
 
-    // Switch to add new playlist
     $("btnSwitch").addEventListener("click", () => {
       $("musicNowPlaying").classList.add("hidden");
       $("musicSetup").classList.remove("hidden");
@@ -914,12 +881,6 @@
       setTimeout(updateNowPlaying, 1000);
     });
 
-    $("btnRewind").addEventListener("click", () => {
-      if (!ytReady) return;
-      const current = ytPlayer.getCurrentTime();
-      ytPlayer.seekTo(Math.max(0, current - 10), true);
-    });
-
     $("musicButton").addEventListener("click", () => {
       $("musicPopup").classList.toggle("hidden");
     });
@@ -956,7 +917,7 @@
     $("toggleOwnerButton").addEventListener("click", () => {
       const panel = $("ownerLoginSection");
       const isNowHidden = panel.classList.toggle("hidden");
-      $("toggleOwnerButton").textContent = isNowHidden ? "Owner Login" : "Close Login";
+      $("toggleOwnerButton").textContent = isNowHidden ? "Bubba log in" : "Close Login";
       if (!isNowHidden) panel.scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
@@ -1101,13 +1062,13 @@
       }
     });
 
-    // ─── Owner login ────────────────────────────────────────────────
+    // ─── Bubba login ────────────────────────────────────────────────
     $("loginForm").addEventListener("submit", async (event) => {
       event.preventDefault();
 
       const email = $("ownerEmail").value.trim().toLowerCase();
       if (email !== OWNER_EMAIL) {
-        showStatus("loginStatus", "Only the website owner can sign in.");
+        showStatus("loginStatus", "Only Bubba can sign in.");
         return;
       }
 
@@ -1147,7 +1108,7 @@
 
       $("adminPanel").classList.remove("hidden");
       $("logoutButton").classList.remove("hidden");
-      showStatus("loginStatus", "You are signed in as the website owner.");
+      showStatus("loginStatus", "You are signed in, Bubba. 💕");
 
       await loadPending();
       await loadGallery();
