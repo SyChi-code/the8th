@@ -36,7 +36,7 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      padding: 15px 4%;
+      padding: 12px 4%;
       background: rgba(255,250,248,.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -49,13 +49,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     header h1 {
       margin: 0;
       color: var(--deep-pink);
-      font: normal 30px Georgia,serif;
+      font: normal 26px Georgia,serif;
       letter-spacing: -.8px;
       white-space: nowrap;
     }
@@ -63,7 +64,7 @@
     header h1::before {
       content: '🌸';
       display: inline-block;
-      margin-right: 9px;
+      margin-right: 8px;
       color: var(--pink);
       transform-origin: center;
       animation: peonySpin 16s linear infinite;
@@ -76,11 +77,11 @@
 
     #musicButton {
       position: fixed;
-      right: 24px;
-      bottom: 92px;
+      right: 16px;
+      bottom: 24px;
       z-index: 80;
-      width: 64px;
-      height: 64px;
+      width: 56px;
+      height: 56px;
       display: grid;
       place-items: center;
       padding: 0;
@@ -89,7 +90,7 @@
       background: linear-gradient(145deg, #fff7fa, #f5c8d9);
       color: var(--deep-pink);
       box-shadow: 0 8px 24px rgba(169,71,112,.28);
-      font-size: 34px;
+      font-size: 28px;
       line-height: 1;
     }
 
@@ -101,28 +102,31 @@
     #musicButton:hover span { animation-duration: 2.5s; }
     #musicButton:focus-visible { outline: 3px solid var(--deep-pink); outline-offset: 4px; }
 
-    @media(max-width:700px) {
-      #musicButton { right: 16px; bottom: 82px; width: 58px; height: 58px; font-size: 31px; }
+    @media(min-width:701px) {
+      #musicButton { right: 24px; bottom: 92px; width: 64px; height: 64px; font-size: 34px; }
+      header h1 { font-size: 30px; }
+      header h1::before { margin-right: 9px; }
     }
 
     @media(prefers-reduced-motion: reduce) {
       header h1::before, #musicButton span { animation: none; }
     }
 
-    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     input,textarea,button { font: inherit; }
 
     input,textarea {
       width: 100%;
       margin: 6px 0;
-      padding: 12px 15px;
+      padding: 12px 14px;
       color: var(--text);
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 14px;
       outline: none;
       transition: border .2s,box-shadow .2s;
+      font-size: 16px;
     }
 
     input:focus,textarea:focus {
@@ -135,7 +139,7 @@
 
     button {
       margin: 4px 0;
-      padding: 11px 18px;
+      padding: 12px 18px;
       color: #fff;
       background: var(--pink);
       border: 0;
@@ -145,6 +149,7 @@
       white-space: nowrap;
       box-shadow: 0 5px 14px rgba(233,107,154,.2);
       transition: transform .2s,background .2s,box-shadow .2s;
+      font-size: 14px;
     }
 
     button:hover {
@@ -158,15 +163,15 @@
     #toggleOwnerButton { color: var(--deep-pink); background: #fff; border: 1px solid var(--border); box-shadow: none; }
     #toggleOwnerButton:hover { background: var(--blush); }
 
-    main { max-width: 1500px; margin: 0 auto; padding: 30px 4% 60px; }
+    main { max-width: 1500px; margin: 0 auto; padding: 20px 4% 80px; }
 
     .welcome {
       position: relative;
       overflow: hidden;
-      margin: 8px 0 28px;
-      padding: 42px 44px;
+      margin: 8px 0 20px;
+      padding: 28px 22px;
       border: 1px solid #f0d4df;
-      border-radius: 28px;
+      border-radius: 24px;
       background: linear-gradient(120deg,#f9e5ec 0%,#fff4f5 55%,#f7e8e1 100%);
       box-shadow: var(--shadow);
     }
@@ -174,19 +179,19 @@
     .welcome::after {
       content: '♡';
       position: absolute;
-      right: 7%;
-      top: 2px;
-      color: rgba(169,71,112,.12);
-      font: 170px Georgia,serif;
+      right: -5px;
+      top: 10px;
+      color: rgba(169,71,112,.1);
+      font: 100px Georgia,serif;
       transform: rotate(12deg);
     }
 
     .welcome .eyebrow {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       color: var(--deep-pink);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: bold;
-      letter-spacing: 2.6px;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
     }
 
@@ -196,7 +201,7 @@
       max-width: 650px;
       margin: 0;
       color: #743d55;
-      font: normal clamp(30px,4vw,46px)/1.12 Georgia,serif;
+      font: normal clamp(24px,5vw,44px)/1.15 Georgia,serif;
       letter-spacing: -1px;
     }
 
@@ -204,62 +209,62 @@
       position: relative;
       z-index: 1;
       max-width: 570px;
-      margin: 14px 0 0;
+      margin: 12px 0 0;
       color: #876878;
-      font-size: 15px;
-      line-height: 1.75;
+      font-size: 14px;
+      line-height: 1.7;
     }
 
     .countdown-section {
-      margin: 0 0 22px;
-      padding: 28px 24px;
+      margin: 0 0 18px;
+      padding: 22px 16px;
       text-align: center;
       background: linear-gradient(135deg, #fff0f5, #fff);
       border: 1px solid #f5d5e0;
-      border-radius: 24px;
+      border-radius: 20px;
       box-shadow: 0 8px 28px rgba(233,107,154,.1);
     }
 
-    .countdown-section h3 { margin: 0 0 6px; font: normal 20px Georgia,serif; color: var(--deep-pink); }
-    .countdown-section .countdown-sub { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
-    .countdown-grid { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .countdown-section h3 { margin: 0 0 6px; font: normal 18px Georgia,serif; color: var(--deep-pink); }
+    .countdown-section .countdown-sub { margin: 0 0 14px; font-size: 12px; color: var(--muted); }
+    .countdown-grid { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
     .countdown-box {
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-width: 70px;
-      padding: 14px 12px;
+      min-width: 60px;
+      padding: 12px 10px;
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       box-shadow: 0 4px 12px rgba(233,107,154,.08);
     }
 
-    .countdown-box .num { font: bold 32px Georgia,serif; color: var(--deep-pink); line-height: 1; }
-    .countdown-box .label { margin-top: 4px; font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
+    .countdown-box .num { font: bold 28px Georgia,serif; color: var(--deep-pink); line-height: 1; }
+    .countdown-box .label { margin-top: 4px; font-size: 9px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); }
 
     .countdown-today {
       display: none;
       margin: 10px 0 0;
-      padding: 14px 20px;
+      padding: 12px 16px;
       background: linear-gradient(135deg, #f8e4eb, #fff);
       border: 1px solid #f0c8d8;
-      border-radius: 16px;
-      font: normal 18px Georgia,serif;
+      border-radius: 14px;
+      font: normal 16px Georgia,serif;
       color: var(--deep-pink);
     }
 
-    .countdown-today.special { background: linear-gradient(135deg, #fce4ec, #fff8e1); border-color: #f8bbd0; font-size: 20px; }
+    .countdown-today.special { background: linear-gradient(135deg, #fce4ec, #fff8e1); border-color: #f8bbd0; font-size: 18px; }
 
     .anniversary-banner {
       display: none;
-      margin: 0 0 22px;
-      padding: 24px 28px;
+      margin: 0 0 18px;
+      padding: 20px 20px;
       text-align: center;
       background: linear-gradient(135deg, #fce4ec, #fff3e0, #f3e5f5);
       border: 2px solid #f8bbd0;
-      border-radius: 24px;
+      border-radius: 20px;
       box-shadow: 0 12px 36px rgba(233,107,154,.15);
       animation: bannerGlow 3s ease-in-out infinite alternate;
     }
@@ -269,59 +274,59 @@
       to { box-shadow: 0 12px 48px rgba(233,107,154,.3); }
     }
 
-    .anniversary-banner h3 { margin: 0 0 8px; font: normal 26px Georgia,serif; color: var(--deep-pink); }
-    .anniversary-banner p { margin: 0; font-size: 14px; color: var(--muted); }
-    .anniversary-banner .big-emoji { font-size: 42px; display: block; margin-bottom: 10px; }
+    .anniversary-banner h3 { margin: 0 0 6px; font: normal 22px Georgia,serif; color: var(--deep-pink); }
+    .anniversary-banner p { margin: 0; font-size: 13px; color: var(--muted); }
+    .anniversary-banner .big-emoji { font-size: 36px; display: block; margin-bottom: 8px; }
 
     section {
-      margin: 0 auto 22px;
-      padding: 22px;
+      margin: 0 auto 18px;
+      padding: 18px;
       background: rgba(255,255,255,.94);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 20px;
       box-shadow: var(--shadow);
     }
 
-    section h2 { margin: 0 0 14px; color: var(--deep-pink); font: normal 25px Georgia,serif; }
-    section p { color: var(--muted); line-height: 1.6; }
+    section h2 { margin: 0 0 12px; color: var(--deep-pink); font: normal 22px Georgia,serif; }
+    section p { color: var(--muted); line-height: 1.6; font-size: 13px; }
     .hidden { display: none !important; }
 
-    #uploadSection,#ownerLoginSection { width: min(100%,430px); padding: 20px; background: linear-gradient(145deg,#fff8fa,#fff); }
-    #uploadSection h2,#ownerLoginSection h2 { font-size: 22px; }
-    #uploadForm input,#uploadForm textarea,#loginForm input { padding: 10px 12px; font-size: 13px; }
-    #uploadForm button,#loginForm button { width: 100%; padding: 11px 14px; font-size: 13px; }
+    #uploadSection,#ownerLoginSection { width: 100%; padding: 18px; background: linear-gradient(145deg,#fff8fa,#fff); }
+    #uploadSection h2,#ownerLoginSection h2 { font-size: 20px; }
+    #uploadForm input,#loginForm input { padding: 12px 14px; font-size: 15px; }
+    #uploadForm button,#loginForm button { width: 100%; padding: 13px 14px; font-size: 14px; }
 
-    #gallerySection { width: 100%; margin-top: 12px; padding: 26px; }
-    #gallerySection h2 { display: flex; align-items: center; gap: 12px; }
+    #gallerySection { width: 100%; margin-top: 10px; padding: 18px 12px; }
+    #gallerySection h2 { display: flex; align-items: center; gap: 10px; font-size: 20px; }
     #gallerySection h2::after { content: ''; height: 1px; flex: 1; background: var(--border); }
-    #gallery { columns: 5 190px; column-gap: 18px; }
+    #gallery { columns: 2 130px; column-gap: 10px; }
 
     .image-card {
       position: relative;
       break-inside: avoid;
-      margin: 0 0 20px;
-      padding: 7px;
+      margin: 0 0 12px;
+      padding: 5px;
       background: #fff;
       border: 1px solid #f3e6eb;
-      border-radius: 19px;
+      border-radius: 16px;
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(80,40,55,.055);
       transition: transform .22s,box-shadow .22s;
     }
 
-    .image-card:hover { transform: translateY(-4px); box-shadow: 0 13px 28px rgba(143,72,99,.14); }
-    .image-card img,.image-card video { display: block; width: 100%; border-radius: 13px; }
+    .image-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(143,72,99,.12); }
+    .image-card img,.image-card video { display: block; width: 100%; border-radius: 12px; }
     .image-card video { background: #211820; }
-    .image-card p { margin: 10px 7px 7px; color: var(--text); font: bold 14px Georgia,serif; }
+    .image-card p { margin: 8px 5px 5px; color: var(--text); font: bold 13px Georgia,serif; }
 
     .status { margin: 10px 0; color: var(--deep-pink); font-size: 13px; white-space: pre-wrap; }
 
-    .pending-item { margin: 14px 0; padding: 17px; background: var(--pale); border: 1px solid var(--border); border-radius: 18px; }
-    .pending-item img,.pending-item video { display: block; max-width: min(100%,420px); max-height: 320px; margin: 12px 0; object-fit: contain; border-radius: 13px; background: #1f1720; }
+    .pending-item { margin: 12px 0; padding: 14px; background: var(--pale); border: 1px solid var(--border); border-radius: 16px; }
+    .pending-item img,.pending-item video { display: block; max-width: 100%; max-height: 280px; margin: 10px 0; object-fit: contain; border-radius: 12px; background: #1f1720; }
 
     .delete-memory-button { background: #815b6b; box-shadow: none; font-size: 12px; padding: 8px 14px; }
     .delete-memory-button:hover { background: #a33f55; }
-    .gallery-delete-button { display: block; width: 100%; margin: 8px 0 2px; padding: 8px; font-size: 12px; }
+    .gallery-delete-button { display: block; width: 100%; margin: 6px 0 2px; padding: 8px; font-size: 11px; }
     #logoutButton { background: #815b6b; }
 
     #lightbox {
@@ -331,13 +336,13 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 12px;
       background: rgba(55,25,38,.95);
     }
 
-    #lightbox img,#lightbox video { max-width: 95%; max-height: 90vh; object-fit: contain; border-radius: 12px; }
-    #lightbox video { width: min(100%,1100px); background: #000; }
-    #lightbox button { position: absolute; top: 15px; right: 15px; }
+    #lightbox img,#lightbox video { max-width: 100%; max-height: 90vh; object-fit: contain; border-radius: 12px; }
+    #lightbox video { width: 100%; background: #000; }
+    #lightbox button { position: absolute; top: 12px; right: 12px; }
 
     .floating-heart {
       position: fixed;
@@ -357,16 +362,17 @@
       100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
     }
 
+    /* ─── Music popup ─── */
     #musicPopup {
       position: fixed;
-      bottom: 170px;
-      right: 24px;
+      bottom: 90px;
+      left: 12px;
+      right: 12px;
       z-index: 85;
-      width: 340px;
-      max-width: calc(100vw - 48px);
-      max-height: 70vh;
+      width: auto;
+      max-height: 65vh;
       overflow-y: auto;
-      padding: 18px;
+      padding: 16px;
       background: #fff;
       border: 1px solid #f0dce4;
       border-radius: 20px;
@@ -374,24 +380,24 @@
     }
 
     #musicPopup .now-playing { margin: 0 0 4px; font: bold 14px Georgia,serif; color: var(--deep-pink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #musicPopup .track-info { margin: 0 0 10px; font-size: 11px; color: var(--muted); }
+    #musicPopup .track-info { margin: 0 0 8px; font-size: 11px; color: var(--muted); }
 
-    .seek-bar-wrap { margin: 10px 0 4px; display: flex; align-items: center; gap: 8px; }
-    .seek-bar-wrap .time { font-size: 10px; color: var(--muted); min-width: 32px; text-align: center; }
+    .seek-bar-wrap { margin: 8px 0 4px; display: flex; align-items: center; gap: 6px; }
+    .seek-bar-wrap .time { font-size: 10px; color: var(--muted); min-width: 30px; text-align: center; }
 
     .seek-bar { flex: 1; height: 6px; background: var(--blush); border-radius: 3px; cursor: pointer; position: relative; }
     .seek-bar .fill { height: 100%; background: var(--pink); border-radius: 3px; width: 0%; transition: width .2s linear; }
-    .seek-bar .thumb { position: absolute; top: 50%; left: 0%; transform: translate(-50%, -50%); width: 12px; height: 12px; background: var(--deep-pink); border-radius: 50%; box-shadow: 0 2px 6px rgba(169,71,112,.3); }
+    .seek-bar .thumb { position: absolute; top: 50%; left: 0%; transform: translate(-50%, -50%); width: 14px; height: 14px; background: var(--deep-pink); border-radius: 50%; box-shadow: 0 2px 6px rgba(169,71,112,.3); }
 
-    .music-controls { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 10px 0; }
+    .music-controls { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 0; }
 
     .music-controls button {
-      width: 42px;
-      height: 42px;
+      width: 46px;
+      height: 46px;
       padding: 0;
       display: grid;
       place-items: center;
-      font-size: 18px;
+      font-size: 20px;
       border-radius: 50%;
       background: var(--blush);
       color: var(--deep-pink);
@@ -400,15 +406,15 @@
     }
 
     .music-controls button:hover { background: var(--pink); color: #fff; transform: scale(1.1); }
-    .music-controls button.play-btn { width: 50px; height: 50px; font-size: 22px; background: var(--pink); color: #fff; }
+    .music-controls button.play-btn { width: 54px; height: 54px; font-size: 24px; background: var(--pink); color: #fff; }
     .music-controls button.play-btn:hover { background: var(--deep-pink); }
 
-    .music-actions { display: flex; gap: 8px; margin: 10px 0; }
+    .music-actions { display: flex; gap: 8px; margin: 8px 0; }
 
     .music-actions button {
       flex: 1;
-      padding: 8px;
-      font-size: 11px;
+      padding: 10px 8px;
+      font-size: 12px;
       background: var(--blush);
       color: var(--deep-pink);
       box-shadow: none;
@@ -416,13 +422,13 @@
 
     .music-actions button:hover { background: var(--pink); color: #fff; }
 
-    .queue-section { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
-    .queue-section h4 { margin: 0 0 8px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .queue-section { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .queue-section h4 { margin: 0 0 6px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
 
-    .queue-list { margin: 0; padding: 0; list-style: none; max-height: 200px; overflow-y: auto; }
+    .queue-list { margin: 0; padding: 0; list-style: none; max-height: 180px; overflow-y: auto; }
 
     .queue-list li {
-      padding: 6px 4px;
+      padding: 7px 4px;
       font-size: 12px;
       color: var(--text);
       white-space: nowrap;
@@ -434,29 +440,47 @@
     .queue-list li.current { color: var(--deep-pink); font-weight: bold; }
     .queue-list li span.num { color: var(--muted); margin-right: 6px; font-size: 10px; }
 
-    @media(max-width:700px) {
-      #musicPopup { right: 12px; left: 12px; width: auto; bottom: 150px; }
+    @media(min-width:701px) {
+      #musicPopup {
+        left: auto;
+        right: 24px;
+        width: 340px;
+        bottom: 170px;
+        max-height: 70vh;
+      }
+      .countdown-section { padding: 28px 24px; }
+      .countdown-section h3 { font-size: 20px; }
+      .countdown-box { min-width: 70px; padding: 14px 12px; }
+      .countdown-box .num { font-size: 32px; }
+      .countdown-box .label { font-size: 10px; }
+      .welcome { padding: 42px 44px; border-radius: 28px; }
+      .welcome::after { right: 7%; top: 2px; font-size: 170px; }
+      .welcome p { font-size: 15px; }
+      section { padding: 22px; }
+      section h2 { font-size: 25px; }
+      #uploadSection,#ownerLoginSection { width: min(100%,430px); padding: 20px; }
+      #uploadSection h2,#ownerLoginSection h2 { font-size: 22px; }
+      #uploadForm input,#loginForm input { padding: 10px 12px; font-size: 13px; }
+      #uploadForm button,#loginForm button { padding: 11px 14px; font-size: 13px; }
+      #gallerySection { padding: 26px; }
+      #gallerySection h2 { font-size: 25px; }
+      #gallery { columns: 5 190px; column-gap: 18px; }
+      .image-card { margin-bottom: 20px; padding: 7px; border-radius: 19px; }
+      .image-card img,.image-card video { border-radius: 13px; }
+      .image-card p { font-size: 14px; margin: 10px 7px 7px; }
+      .anniversary-banner { padding: 24px 28px; border-radius: 24px; }
+      .anniversary-banner h3 { font-size: 26px; }
+      .anniversary-banner .big-emoji { font-size: 42px; }
+      .countdown-today { font-size: 18px; padding: 14px 20px; border-radius: 16px; }
+      .countdown-today.special { font-size: 20px; }
     }
 
-    @media(max-width:1000px) { #gallery { columns: 4 160px; } }
+    @media(min-width:1001px) {
+      #gallery { columns: 5 190px; column-gap: 18px; }
+    }
 
-    @media(max-width:700px) {
-      .header-inner { align-items: flex-start; flex-direction: column; gap: 10px; }
-      header h1 { font-size: 27px; }
-      .header-actions { width: 100%; }
-      #toggleUploadButton,#toggleOwnerButton { flex: 1; font-size: 12px; padding: 10px 12px; }
-      main { padding: 18px 4% 40px; }
-      .welcome { padding: 30px 24px; border-radius: 22px; }
-      .welcome::after { right: -10px; top: 28px; font-size: 115px; }
-      .welcome p { font-size: 14px; }
-      section { padding: 17px; }
-      .countdown-section { padding: 20px 16px; }
-      .countdown-box { min-width: 60px; padding: 10px 8px; }
-      .countdown-box .num { font-size: 26px; }
-      #gallerySection { padding: 18px 13px; }
-      #gallery { columns: 2 125px; column-gap: 11px; }
-      .image-card { margin-bottom: 12px; padding: 5px; border-radius: 15px; }
-      .image-card img,.image-card video { border-radius: 11px; }
+    @media(min-width:701px) and (max-width:1000px) {
+      #gallery { columns: 4 160px; column-gap: 14px; }
     }
   </style>
 </head>
@@ -502,7 +526,6 @@
       <form id="uploadForm">
         <input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" required>
         <input id="imageTitle" type="text" maxlength="120" placeholder="Memory title" required>
-        <textarea id="imageDescription" maxlength="500" placeholder="Description (optional)"></textarea>
         <button id="uploadButton" type="submit">Submit</button>
         <div id="uploadStatus" class="status"></div>
       </form>
@@ -510,7 +533,7 @@
 
     <section id="ownerLoginSection" class="hidden">
       <h2>Bubba log in</h2>
-      <p>Sign in with the owner email address to review photo and video submissions.</p>
+      <p>Sign in to review photo and video submissions.</p>
       <form id="loginForm">
         <input id="ownerEmail" type="email" value="symonchristian.work@gmail.com" required>
         <button id="loginButton" type="submit">Send Login Link</button>
@@ -540,8 +563,8 @@
   <div id="musicPopup" class="hidden">
     <div id="musicSetup">
       <p style="margin:0 0 10px;font-size:13px;color:#927783;">Paste a YouTube playlist or video link:</p>
-      <input id="musicUrl" type="url" placeholder="https://youtube.com/playlist?list=..." style="font-size:12px;padding:9px 11px;">
-      <button id="musicPlayBtn" type="button" style="width:100%;margin-top:10px;padding:9px;font-size:13px;">▶ Play</button>
+      <input id="musicUrl" type="url" placeholder="https://youtube.com/playlist?list=..." style="font-size:14px;padding:12px;">
+      <button id="musicPlayBtn" type="button" style="width:100%;margin-top:10px;padding:12px;font-size:14px;">▶ Play</button>
     </div>
 
     <div id="musicNowPlaying" class="hidden">
@@ -1020,7 +1043,6 @@
 
       const file = $("imageFile").files[0];
       const title = $("imageTitle").value.trim();
-      const description = $("imageDescription").value.trim();
       const button = $("uploadButton");
 
       if (!file || !title) return;
@@ -1050,7 +1072,7 @@
 
         const { error: insertError } = await db
           .from("gallery_submissions")
-          .insert({ title, description, storage_path: path, public_path: null, status: "pending" });
+          .insert({ title, description: "", storage_path: path, public_path: null, status: "pending" });
         if (insertError) throw insertError;
 
         $("uploadForm").reset();
@@ -1149,12 +1171,6 @@
         const heading = document.createElement("h3");
         heading.textContent = item.title;
 
-        const description = document.createElement("p");
-        description.textContent = item.description || "No description";
-
-        const previewStatus = document.createElement("p");
-        previewStatus.textContent = "Loading preview...";
-
         const actions = document.createElement("div");
 
         const approveButton = document.createElement("button");
@@ -1173,7 +1189,7 @@
         });
 
         actions.append(approveButton, rejectButton, deleteButton);
-        box.append(heading, description, previewStatus, actions);
+        box.append(heading, actions);
         $("pendingList").append(box);
 
         const { data: fileData, error: fileError } = await db.storage
@@ -1183,7 +1199,9 @@
         if (thisLoadId !== pendingLoadId) return;
 
         if (fileError) {
+          const previewStatus = document.createElement("p");
           previewStatus.textContent = "Preview unavailable: " + fileError.message;
+          box.insertBefore(previewStatus, actions);
         } else {
           const objectUrl = URL.createObjectURL(fileData);
           let preview;
@@ -1202,8 +1220,7 @@
             preview.onload = () => URL.revokeObjectURL(objectUrl);
           }
 
-          box.insertBefore(preview, previewStatus);
-          previewStatus.remove();
+          box.insertBefore(preview, actions);
         }
       }
     }
@@ -1319,7 +1336,7 @@
         decoration.setAttribute("aria-hidden", "true");
         decoration.textContent = decorations[Math.floor(Math.random() * decorations.length)];
         decoration.style.left = (4 + Math.random() * 92) + "vw";
-        decoration.style.fontSize = (18 + Math.random() * 22) + "px";
+        decoration.style.fontSize = (16 + Math.random() * 18) + "px";
         document.body.appendChild(decoration);
         window.setTimeout(() => decoration.remove(), 9000);
       }
