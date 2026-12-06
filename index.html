@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Memories &amp; More</title>
+  <title>the8th</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
@@ -240,6 +240,115 @@
       line-height: 1.75;
     }
 
+    /* ─── Countdown Timer ─── */
+    .countdown-section {
+      margin: 0 0 22px;
+      padding: 28px 24px;
+      text-align: center;
+      background: linear-gradient(135deg, #fff0f5, #fff);
+      border: 1px solid #f5d5e0;
+      border-radius: 24px;
+      box-shadow: 0 8px 28px rgba(233,107,154,.1);
+    }
+
+    .countdown-section h3 {
+      margin: 0 0 6px;
+      font: normal 20px Georgia,serif;
+      color: var(--deep-pink);
+    }
+
+    .countdown-section .countdown-sub {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 70px;
+      padding: 14px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(233,107,154,.08);
+    }
+
+    .countdown-box .num {
+      font: bold 32px Georgia,serif;
+      color: var(--deep-pink);
+      line-height: 1;
+    }
+
+    .countdown-box .label {
+      margin-top: 4px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+    }
+
+    .countdown-today {
+      display: none;
+      margin: 10px 0 0;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #f8e4eb, #fff);
+      border: 1px solid #f0c8d8;
+      border-radius: 16px;
+      font: normal 18px Georgia,serif;
+      color: var(--deep-pink);
+    }
+
+    .countdown-today.special {
+      background: linear-gradient(135deg, #fce4ec, #fff8e1);
+      border-color: #f8bbd0;
+      font-size: 20px;
+    }
+
+    /* ─── Anniversary Banner ─── */
+    .anniversary-banner {
+      display: none;
+      margin: 0 0 22px;
+      padding: 24px 28px;
+      text-align: center;
+      background: linear-gradient(135deg, #fce4ec, #fff3e0, #f3e5f5);
+      border: 2px solid #f8bbd0;
+      border-radius: 24px;
+      box-shadow: 0 12px 36px rgba(233,107,154,.15);
+      animation: bannerGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes bannerGlow {
+      from { box-shadow: 0 12px 36px rgba(233,107,154,.15); }
+      to { box-shadow: 0 12px 48px rgba(233,107,154,.3); }
+    }
+
+    .anniversary-banner h3 {
+      margin: 0 0 8px;
+      font: normal 26px Georgia,serif;
+      color: var(--deep-pink);
+    }
+
+    .anniversary-banner p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .anniversary-banner .big-emoji {
+      font-size: 42px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
     section {
       margin: 0 auto 22px;
       padding: 22px;
@@ -421,16 +530,10 @@
     }
 
     @keyframes floatHeart {
-      0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
       10% { opacity: .8; }
       85% { opacity: .7; }
-      100% {
-        transform: translateY(-110vh) rotate(35deg);
-        opacity: 0;
-      }
+      100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
     }
 
     /* ─── Music popup ─── */
@@ -461,6 +564,50 @@
       margin: 0 0 10px;
       font-size: 11px;
       color: var(--muted);
+    }
+
+    /* ─── Seek bar ─── */
+    .seek-bar-wrap {
+      margin: 10px 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seek-bar-wrap .time {
+      font-size: 10px;
+      color: var(--muted);
+      min-width: 32px;
+      text-align: center;
+    }
+
+    .seek-bar {
+      flex: 1;
+      height: 6px;
+      background: var(--blush);
+      border-radius: 3px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .seek-bar .fill {
+      height: 100%;
+      background: var(--pink);
+      border-radius: 3px;
+      width: 0%;
+      transition: width .2s linear;
+    }
+
+    .seek-bar .thumb {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      background: var(--deep-pink);
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(169,71,112,.3);
     }
 
     .music-controls {
@@ -584,6 +731,10 @@
       .welcome p { font-size: 14px; }
       section { padding: 17px; }
 
+      .countdown-section { padding: 20px 16px; }
+      .countdown-box { min-width: 60px; padding: 10px 8px; }
+      .countdown-box .num { font-size: 26px; }
+
       #gallerySection { padding: 18px 13px; }
       #gallery { columns: 2 125px; column-gap: 11px; }
 
@@ -601,7 +752,7 @@
 <body>
   <header>
     <div class="header-inner">
-      <h1>Memories &amp; More</h1>
+      <h1>the8th</h1>
       <div class="header-actions">
         <button id="toggleUploadButton" type="button">+ Upload a Memory</button>
         <button id="toggleOwnerButton" type="button">Owner Login</button>
@@ -611,9 +762,29 @@
 
   <main>
     <div class="welcome">
-      <p class="eyebrow">I love you Bubba</p>
-      <h2>Just open this whenever you're feeling down or just missing me.</h2>
-      <p>I'm always here for you.</p>
+      <p class="eyebrow">the8th</p>
+      <h2>Here's to our 8th memories 🌸</h2>
+      <p>New photos drop every 8th of the month.</p>
+    </div>
+
+    <!-- Anniversary banner (shown on the 8th) -->
+    <div id="anniversaryBanner" class="anniversary-banner">
+      <span class="big-emoji" id="anniversaryEmoji">💕</span>
+      <h3 id="anniversaryTitle"></h3>
+      <p id="anniversaryText"></p>
+    </div>
+
+    <!-- Countdown to next 8th -->
+    <div class="countdown-section">
+      <h3 id="countdownTitle">Next drop in...</h3>
+      <p class="countdown-sub" id="countdownSub"></p>
+      <div class="countdown-grid" id="countdownGrid">
+        <div class="countdown-box"><span class="num" id="cdDays">0</span><span class="label">Days</span></div>
+        <div class="countdown-box"><span class="num" id="cdHours">0</span><span class="label">Hours</span></div>
+        <div class="countdown-box"><span class="num" id="cdMins">0</span><span class="label">Mins</span></div>
+        <div class="countdown-box"><span class="num" id="cdSecs">0</span><span class="label">Secs</span></div>
+      </div>
+      <div class="countdown-today" id="countdownToday"></div>
     </div>
 
     <section id="uploadSection" class="hidden">
@@ -658,17 +829,26 @@
 
   <!-- Music popup -->
   <div id="musicPopup" class="hidden">
-    <!-- Setup view -->
     <div id="musicSetup">
       <p style="margin:0 0 10px;font-size:13px;color:#927783;">Paste a YouTube playlist or video link:</p>
       <input id="musicUrl" type="url" placeholder="https://youtube.com/playlist?list=..." style="font-size:12px;padding:9px 11px;">
       <button id="musicPlayBtn" type="button" style="width:100%;margin-top:10px;padding:9px;font-size:13px;">▶ Play</button>
     </div>
 
-    <!-- Now playing view -->
     <div id="musicNowPlaying" class="hidden">
       <p class="now-playing" id="currentTrackTitle">Loading...</p>
       <p class="track-info" id="trackInfo"></p>
+
+      <!-- Seek bar -->
+      <div class="seek-bar-wrap">
+        <span class="time" id="seekCurrent">0:00</span>
+        <div class="seek-bar" id="seekBar">
+          <div class="fill" id="seekFill"></div>
+          <div class="thumb" id="seekThumb"></div>
+        </div>
+        <span class="time" id="seekTotal">0:00</span>
+      </div>
+
       <div class="music-controls">
         <button id="btnPrev" type="button" title="Previous track">⏮</button>
         <button id="btnRewind" type="button" title="Rewind 10s">⏪</button>
@@ -676,6 +856,7 @@
         <button id="btnForward" type="button" title="Forward 10s">⏩</button>
         <button id="btnNext" type="button" title="Next track">⏭</button>
       </div>
+
       <div class="up-next" id="upNextSection">
         <h4>Up Next</h4>
         <ul id="upNextList"></ul>
@@ -689,17 +870,15 @@
     <video id="lightboxVideo" class="hidden" controls playsinline></video>
   </div>
 
-  <!-- Hidden YouTube player -->
   <div id="ytPlayer" style="position:fixed;bottom:0;left:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"></div>
 
   <script src="https://www.youtube.com/iframe_api"></script>
 
   <script>
-    // Supabase project settings
     const SUPABASE_URL = "https://yhadeycxgtvcyqclrqkm.supabase.co";
     const SUPABASE_KEY = "sb_publishable_AYXCd2XLkMcxYd4H3cWYvw_3K-KurtZ";
     const OWNER_EMAIL = "symonchristian.work@gmail.com";
-    const SITE_URL = "https://bubba-memories-and-more.pages.dev/";
+    const SITE_URL = "https://the8th.pages.dev/";
 
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     const $ = (id) => document.getElementById(id);
@@ -709,13 +888,86 @@
     let galleryLoadId = 0;
     let pendingLoadId = 0;
 
+    // ─── Countdown & Anniversary ────────────────────────────────────
+    function getNext8th(from) {
+      const d = new Date(from);
+      d.setDate(8);
+      d.setHours(0, 0, 0, 0);
+      if (d <= from) {
+        d.setMonth(d.getMonth() + 1);
+        d.setDate(8);
+      }
+      return d;
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const isToday8th = now.getDate() === 8;
+      const isAug8 = isToday8th && now.getMonth() === 7; // August = month 7
+
+      // Anniversary banner
+      const banner = $("anniversaryBanner");
+      if (isToday8th) {
+        banner.style.display = "block";
+        if (isAug8) {
+          $("anniversaryEmoji").textContent = "💍🌸";
+          $("anniversaryTitle").textContent = "Happy Anniversary!";
+          $("anniversaryText").textContent = "August 8th — the day it all started. Here's to us. 💕";
+          banner.classList.add("special");
+        } else {
+          $("anniversaryEmoji").textContent = "💕";
+          $("anniversaryTitle").textContent = "Happy 8th!";
+          $("anniversaryText").textContent = "Another month, another memory. 🌸";
+          banner.classList.remove("special");
+        }
+      } else {
+        banner.style.display = "none";
+      }
+
+      // Countdown
+      if (isToday8th) {
+        $("countdownGrid").style.display = "none";
+        $("countdownTitle").textContent = "🌸 It's the 8th!";
+        $("countdownSub").textContent = "New memories are live below.";
+        $("countdownToday").style.display = "block";
+        $("countdownToday").textContent = isAug8
+          ? "💍 Happy Anniversary — August 8th 💍"
+          : "🌸 New memories just dropped!";
+        if (isAug8) $("countdownToday").classList.add("special");
+        else $("countdownToday").classList.remove("special");
+      } else {
+        $("countdownGrid").style.display = "flex";
+        $("countdownToday").style.display = "none";
+        $("countdownTitle").textContent = "Next drop in...";
+
+        const target = getNext8th(now);
+        const diff = target - now;
+
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+
+        $("cdDays").textContent = days;
+        $("cdHours").textContent = hours;
+        $("cdMins").textContent = mins;
+        $("cdSecs").textContent = secs;
+
+        const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+        $("countdownSub").textContent = "New memories land on " + monthNames[target.getMonth()] + " 8th";
+      }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
     // ─── Music Player ───────────────────────────────────────────────
     let ytPlayer = null;
     let ytReady = false;
     let isPlaying = false;
     let playlistIds = [];
     let currentTrackIndex = 0;
-    let trackTitles = {}; // cache: videoId -> title
+    let seekInterval = null;
 
     window.onYouTubeIframeAPIReady = function () {
       ytPlayer = new YT.Player('ytPlayer', {
@@ -728,22 +980,60 @@
             if (e.data === YT.PlayerState.PLAYING) {
               isPlaying = true;
               $("btnPlayPause").textContent = "⏸";
+              startSeekUpdater();
               updateNowPlaying();
             } else if (e.data === YT.PlayerState.PAUSED) {
               isPlaying = false;
               $("btnPlayPause").textContent = "▶";
+              stopSeekUpdater();
             } else if (e.data === YT.PlayerState.ENDED) {
-              // Auto-advance is handled by YouTube, but update UI
               setTimeout(updateNowPlaying, 500);
             }
-          },
-          onApiChange: function () {
-            // Called when the playlist is fully loaded
-            updateNowPlaying();
           }
         }
       });
     };
+
+    function startSeekUpdater() {
+      stopSeekUpdater();
+      seekInterval = setInterval(updateSeekBar, 500);
+    }
+
+    function stopSeekUpdater() {
+      if (seekInterval) { clearInterval(seekInterval); seekInterval = null; }
+    }
+
+    function formatTime(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m + ":" + (s < 10 ? "0" : "") + s;
+    }
+
+    function updateSeekBar() {
+      if (!ytPlayer || !ytReady) return;
+      const current = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
+      const duration = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
+
+      $("seekCurrent").textContent = formatTime(current);
+      $("seekTotal").textContent = formatTime(duration);
+
+      const pct = duration > 0 ? (current / duration) * 100 : 0;
+      $("seekFill").style.width = pct + "%";
+      $("seekThumb").style.left = pct + "%";
+    }
+
+    // Click to seek
+    $("seekBar").addEventListener("click", (e) => {
+      if (!ytPlayer || !ytReady) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const pct = (e.clientX - rect.left) / rect.width;
+      const duration = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
+      if (duration > 0) {
+        ytPlayer.seekTo(duration * pct, true);
+        updateSeekBar();
+      }
+    });
 
     function extractYouTubeId(url) {
       const playlistMatch = url.match(/[?&]list=([\w-]+)/);
@@ -776,26 +1066,20 @@
       }
       ytPlayer.playVideo();
 
-      // Switch to now-playing view
       $("musicSetup").classList.add("hidden");
       $("musicNowPlaying").classList.remove("hidden");
       $("musicPlayBtn").textContent = "▶ Play";
 
-      // Delay update to let the player load
       setTimeout(updateNowPlaying, 1500);
     });
 
     async function fetchTrackTitle(videoId) {
-      if (trackTitles[videoId]) return trackTitles[videoId];
       try {
         const res = await fetch("https://noembed.com/embed?url=" + encodeURIComponent("https://www.youtube.com/watch?v=" + videoId));
         const data = await res.json();
-        if (data.title) {
-          trackTitles[videoId] = data.title;
-          return data.title;
-        }
+        if (data.title) return data.title;
       } catch (e) { /* silent */ }
-      return "Track " + videoId.slice(0, 6);
+      return "Track";
     }
 
     async function updateNowPlaying() {
@@ -821,13 +1105,11 @@
       const list = $("upNextList");
       list.innerHTML = "";
 
-      // Show next 4 tracks
       const upcoming = [];
       for (let i = currentTrackIndex + 1; i < Math.min(currentTrackIndex + 5, playlistIds.length); i++) {
         upcoming.push(playlistIds[i]);
       }
 
-      // If we're near the end, wrap around
       if (upcoming.length < 4 && playlistIds.length > 1) {
         for (let i = 0; i < playlistIds.length && upcoming.length < 4; i++) {
           if (i !== currentTrackIndex && !upcoming.includes(playlistIds[i])) {
@@ -838,22 +1120,17 @@
 
       for (const vid of upcoming) {
         const li = document.createElement("li");
-        li.innerHTML = "<span>▸</span> " + vid; // placeholder
+        li.innerHTML = "<span>▸</span> ...";
         list.appendChild(li);
-
         const title = await fetchTrackTitle(vid);
         li.innerHTML = "<span>▸</span> " + title;
       }
     }
 
-    // Control buttons
     $("btnPlayPause").addEventListener("click", () => {
       if (!ytReady) return;
-      if (isPlaying) {
-        ytPlayer.pauseVideo();
-      } else {
-        ytPlayer.playVideo();
-      }
+      if (isPlaying) { ytPlayer.pauseVideo(); }
+      else { ytPlayer.playVideo(); }
     });
 
     $("btnNext").addEventListener("click", () => {
@@ -880,15 +1157,12 @@
       ytPlayer.seekTo(Math.max(0, current - 10), true);
     });
 
-    // Toggle popup
     $("musicButton").addEventListener("click", () => {
       $("musicPopup").classList.toggle("hidden");
     });
 
     // ─── Utility ────────────────────────────────────────────────────
-    function showStatus(id, message) {
-      $(id).textContent = message;
-    }
+    function showStatus(id, message) { $(id).textContent = message; }
 
     function safeFilename(name) {
       return name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(-100) || "memory";
@@ -899,12 +1173,12 @@
     }
 
     function mediaMimeType(path) {
-      const extension = (path.split(".").pop() || "").toLowerCase();
-      if (extension === "mp4") return "video/mp4";
-      if (extension === "webm") return "video/webm";
-      if (extension === "png") return "image/png";
-      if (extension === "webp") return "image/webp";
-      if (extension === "gif") return "image/gif";
+      const ext = (path.split(".").pop() || "").toLowerCase();
+      if (ext === "mp4") return "video/mp4";
+      if (ext === "webm") return "video/webm";
+      if (ext === "png") return "image/png";
+      if (ext === "webp") return "image/webp";
+      if (ext === "gif") return "image/gif";
       return "image/jpeg";
     }
 
@@ -947,22 +1221,19 @@
       galleryImages = data || [];
 
       if (!galleryImages.length) {
-        showStatus("galleryStatus", "No approved images yet. Be the first to submit one!");
+        showStatus("galleryStatus", "No memories yet. First drop coming on the 8th! 🌸");
         return;
       }
 
       showStatus("galleryStatus", "");
 
       galleryImages.forEach((item) => {
-        const { data: urlData } = db.storage
-          .from("gallery-public")
-          .getPublicUrl(item.public_path);
+        const { data: urlData } = db.storage.from("gallery-public").getPublicUrl(item.public_path);
 
         const card = document.createElement("div");
         card.className = "image-card";
 
         let media;
-
         if (isVideo(item.public_path)) {
           media = document.createElement("video");
           media.src = urlData.publicUrl;
@@ -980,7 +1251,6 @@
 
         const title = document.createElement("p");
         title.textContent = item.title;
-
         card.append(media, title);
 
         if (currentSession && currentSession.user.email?.toLowerCase() === OWNER_EMAIL) {
@@ -1005,14 +1275,6 @@
       $("lightboxVideo").classList.add("hidden");
       $("lightboxImage").src = url;
       $("lightboxImage").classList.remove("hidden");
-      $("lightbox").style.display = "flex";
-    }
-
-    function openVideo(url) {
-      $("lightboxImage").src = "";
-      $("lightboxImage").classList.add("hidden");
-      $("lightboxVideo").src = url;
-      $("lightboxVideo").classList.remove("hidden");
       $("lightbox").style.display = "flex";
     }
 
@@ -1069,7 +1331,7 @@
         if (insertError) throw insertError;
 
         $("uploadForm").reset();
-        showStatus("uploadStatus", "Thank you! Your memory was submitted for review. It will appear after approval.");
+        showStatus("uploadStatus", "Thank you! Your memory was submitted for review.");
       } catch (error) {
         showStatus("uploadStatus", "Submission failed: " + error.message);
       } finally {
@@ -1100,7 +1362,7 @@
       if (error) {
         showStatus("loginStatus", "Login link could not be sent: " + error.message);
       } else {
-        showStatus("loginStatus", "Login link sent! Check your email and click the link to sign in.");
+        showStatus("loginStatus", "Login link sent! Check your email.");
       }
     });
 
@@ -1117,7 +1379,7 @@
       const email = session.user.email?.toLowerCase();
       if (email !== OWNER_EMAIL) {
         await db.auth.signOut();
-        showStatus("loginStatus", "This account is not authorized as the website owner.");
+        showStatus("loginStatus", "This account is not authorized.");
         return;
       }
 
@@ -1224,12 +1486,9 @@
     }
 
     async function deleteMemory(item, bucket, filePath, button) {
-      if (!currentSession || currentSession.user.email?.toLowerCase() !== OWNER_EMAIL) {
-        showStatus("adminStatus", "Only the website owner can delete memories.");
-        return;
-      }
+      if (!currentSession || currentSession.user.email?.toLowerCase() !== OWNER_EMAIL) return;
 
-      const confirmed = confirm(`Permanently delete "${item.title}"?\n\nThis will remove the file and cannot be undone.`);
+      const confirmed = confirm(`Permanently delete "${item.title}"?\n\nThis cannot be undone.`);
       if (!confirmed) return;
 
       button.disabled = true;
@@ -1295,7 +1554,7 @@
 
     async function rejectImage(item, button) {
       if (!currentSession) return;
-      if (!confirm("Reject this memory? It will not appear in the public gallery.")) return;
+      if (!confirm("Reject this memory?")) return;
 
       button.disabled = true;
 
@@ -1346,7 +1605,6 @@
       window.setInterval(addFloatingDecoration, interval);
     }
 
-    // Load gallery on page open
     loadGallery();
   </script>
 </body>
